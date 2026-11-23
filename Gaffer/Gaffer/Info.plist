@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>GafferAppStoreID</key>
+	<string></string>
+	<key>GafferHelpURL</key>
+	<string></string>
+	<key>GafferPrivacyURL</key>
+	<string></string>
+	<key>GafferSupportEmail</key>
+	<string></string>
+	<key>GafferTermsURL</key>
+	<string></string>
+	<key>GafferWebBridgeURL</key>
+	<string></string>
+	<key>GafferWebsiteURL</key>
+	<string></string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.byescaleira.gaffer</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>gaffer</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSUbiquitousContainers</key>
+	<dict>
+		<key>iCloud.gaffer</key>
+		<dict>
+			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
+			<true/>
+			<key>NSUbiquitousContainerName</key>
+			<string>Gaffer</string>
+			<key>NSUbiquitousContainerSupportedFolderLevels</key>
+			<string>Any</string>
+		</dict>
+	</dict>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+</dict>
+</plist>

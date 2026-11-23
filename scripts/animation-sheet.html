@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Animation sheet</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+</head>
+<body style="margin:0;background:#888">
+<div id="stage" style="width:320px;height:180px"></div>
+<canvas id="sheet"></canvas>
+<script>
+const params = new URLSearchParams(location.search);
+const names = params.get("names").split(",");
+const frames = (params.get("frames") || "30,100,180,250").split(",").map(Number);
+const output = params.get("out") || "sheet";
+const scale = 2, pad = 16, label = 22;
+const themes = {
+  light: { card: "#FFFFFF", ink: [0.11, 0.11, 0.12, 1] },
+  dark: { card: "#2C2C2E", ink: [0.96, 0.95, 0.92, 1] },
+};
+function recolor(items, color) {
+  items.forEach((item) => { if (item.ty === "fl") item.c.k = color; if (item.it) recolor(item.it, color); });
+}
+function draw(svg) {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  });
+}
+async function run() {
+  const rows = [];
+  for (const name of names) for (const theme of Object.keys(themes)) rows.push([name, theme]);
+  const cellW = 320 * scale, cellH = 180 * scale;
+  const canvas = document.getElementById("sheet");
+  canvas.width = pad + frames.length * (cellW + pad);
+  canvas.height = pad + rows.length * (cellH + label + pad);
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#D9D4CB";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  for (const [row, [name, theme]] of rows.entries()) {
+    const data = await (await fetch(`animations/${name}.json`)).json();
+    data.layers.filter((item) => item.nm === "ink").forEach((item) => recolor(item.shapes, themes[theme].ink));
+    const stage = document.getElementById("stage");
+    stage.innerHTML = "";
+    const player = lottie.loadAnimation({ container: stage, renderer: "svg", loop: false, autoplay: false, animationData: data });
+    await new Promise((resolve) => player.addEventListener("DOMLoaded", resolve));
+    for (const [column, frame] of frames.entries()) {
+      player.goToAndStop(frame, true);
+      const svg = stage.querySelector("svg");
+      svg.setAttribute("width", cellW);
+      svg.setAttribute("height", cellH);
+      const image = await draw(svg);
+      const x = pad + column * (cellW + pad), y = pad + row * (cellH + label + pad);
+      context.fillStyle = themes[theme].card;
+      context.beginPath();
+      context.roundRect(x, y + label, cellW, cellH, 24);
+      context.fill();
+      context.drawImage(image, x, y + label, cellW, cellH);
+      context.fillStyle = "#1C1C1E";
+      context.font = "600 18px -apple-system, system-ui";
+      context.fillText(`${name} · ${theme} · ${frame}`, x + 4, y + 16);
+    }
+    player.destroy();
+  }
+  const png = canvas.toDataURL("image/png").split(",")[1];
+  await fetch(`save?name=${output}`, { method: "POST", body: png });
+  document.title = "done";
+}
+run().catch((error) => { document.title = "error " + error; });
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "configurations" : [
+    {
+      "id" : "1C376981-B3DA-4517-B1A3-6DC7A13A51D8",
+      "name" : "StoreKit",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "storeKitConfigurationFileReference" : {
+      "identifier" : "Gaffer\/Gaffer.storekit"
+    },
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Gaffer.xcodeproj",
+      "identifier" : "A10000000000000000000A01",
+      "name" : "Gaffer"
+    },
+    "testExecutionOrdering" : "lexical"
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Gaffer.xcodeproj",
+        "identifier" : "A10000000000000000001108",
+        "name" : "GafferStoreTests"
+      }
+    }
+  ],
+  "version" : 1
+}

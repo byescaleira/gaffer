@@ -1,0 +1,31 @@
+{
+  "app": "Gaffer",
+  "include": [
+    "^GafferKit/Sources/",
+    "^GafferKit/Tests/",
+    "^Gaffer/"
+  ],
+  "exclude": [
+    "/GafferResource/GafferResourceAnimation\\.swift$",
+    "Package\\.swift$",
+    "/GafferMock/",
+    "/GafferPreview/"
+  ],
+  "catalogs": [
+    "Gaffer/Gaffer/Localizable.xcstrings",
+    "Gaffer/Gaffer/InfoPlist.xcstrings",
+    "Gaffer/Gaffer/AppShortcuts.xcstrings",
+    "Gaffer/GafferWidgets/Localizable.xcstrings"
+  ],
+  "swiftlintConfig": ".swiftlint.yml",
+  "swiftlintResolver": "scripts/install-swiftlint.sh",
+  "allow": {
+    "literal-color": [
+      "/GafferDesignSystem/",
+      "/GafferDesignSystemTests/"
+    ],
+    "foreign-localization": [
+      "/GafferDomain/Localization/"
+    ]
+  }
+}

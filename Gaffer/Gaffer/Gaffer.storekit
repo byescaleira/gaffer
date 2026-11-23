@@ -1,0 +1,86 @@
+{
+  "identifier" : "5E1F0A11",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : {
+    "_developerTeamID" : "Q7QLR2PH2X",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "pt_BR",
+    "_storefront" : "BRA"
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "4A11C0DE",
+      "localizations" : [],
+      "name" : "Gaffer Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "14.90",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6D0A1B01",
+          "introductoryOffer" : {
+            "internalID" : "6D0A1B02",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Full access, billed monthly",
+              "displayName" : "Gaffer Pro Monthly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Acesso completo, cobrado por mês",
+              "displayName" : "Gaffer Pro Mensal",
+              "locale" : "pt_BR"
+            }
+          ],
+          "productID" : "gaffer.pro.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Gaffer Pro Monthly",
+          "subscriptionGroupID" : "4A11C0DE",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "99.90",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6D0A1B03",
+          "introductoryOffer" : {
+            "internalID" : "6D0A1B04",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Full access, billed yearly",
+              "displayName" : "Gaffer Pro Yearly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Acesso completo, cobrado por ano",
+              "displayName" : "Gaffer Pro Anual",
+              "locale" : "pt_BR"
+            }
+          ],
+          "productID" : "gaffer.pro.yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Gaffer Pro Yearly",
+          "subscriptionGroupID" : "4A11C0DE",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
