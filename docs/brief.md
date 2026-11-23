@@ -4,7 +4,7 @@ Uma página com o problema, o público, a promessa, o nome na loja e as alternat
 
 ## Problema
 
-"I want my trip to look like a film, but I don't know what ISO, shutter or white balance to pick." Quem filma com o iPhone em Log descobre na edição que a luz mudou, o balanço oscilou e a imagem piscou sob a lâmpada.
+Quem quer que a viagem pareça um filme não sabe que ISO, obturador e balanço de branco escolher para cada luz. Quem filma com o iPhone em Log descobre na edição que a luz mudou, o balanço oscilou e a imagem piscou sob a lâmpada.
 
 ## Público
 
