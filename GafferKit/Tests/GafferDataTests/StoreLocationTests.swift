@@ -31,4 +31,11 @@ struct StoreLocationTests {
         #expect(GafferSchemaV1.models.isEmpty)
         #expect(database.modelContainer.configurations.first?.name == "Gaffer")
     }
+
+    @Test func theEmptySchemaNeverAsksForCloudKit() throws {
+        let database = try GafferDatabase.open(inMemory: false, cloudSync: true)
+        let configuration = try #require(database.modelContainer.configurations.first)
+        #expect(configuration.isStoredInMemoryOnly)
+        #expect(configuration.cloudKitContainerIdentifier == nil)
+    }
 }
