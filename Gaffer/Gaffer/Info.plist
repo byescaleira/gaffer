@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.byescaleira.gaffer.bridge.*</string>
+	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -43,6 +47,8 @@
 	<string>Gaffer uses where you are only to know the local mains frequency (50 or 60 Hz) and pick a flicker-free shutter. It is never saved with your takes.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Gaffer records sound with your takes.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>NSUbiquitousContainers</key>
 	<dict>
 		<key>iCloud.gaffer</key>

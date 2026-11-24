@@ -49,6 +49,7 @@ extension CameraAuthorization {
         var storageObservation: NSKeyValueObservation?
         var pressureObservation: NSKeyValueObservation?
         var knownSSD: String?
+        var rootScope: URL?
         var thermal: ThermalLevel?
         var audioSignal: Bool?
         private var readingContinuations: [UUID: AsyncStream<MeterReading>.Continuation] = [:]

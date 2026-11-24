@@ -11,7 +11,7 @@ let package = Package(
             name: "GafferKit",
             targets: [
                 "GafferDomain", "GafferData", "GafferCapture", "FeatureCore", "FeatureCamera",
-                "FeatureSettings", "FeatureBridgeMac", "AppShell",
+                "FeatureSettings", "FeatureBridgeMac", "FeatureBridge", "AppShell",
             ]),
     ],
     dependencies: [
@@ -43,11 +43,15 @@ let package = Package(
             name: "FeatureBridgeMac",
             dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore"]),
         .target(
+            name: "FeatureBridge",
+            dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore", "GafferShare"]),
+        .target(
             name: "AppShell",
             dependencies: [
                 "GafferDomain", "GafferData", "GafferDesignSystem", "GafferCapture", "FeatureCore",
                 "FeatureGuides", "FeatureCamera", "FeatureSettings",
                 .target(name: "FeatureBridgeMac", condition: .when(platforms: [.macOS])),
+                .target(name: "FeatureBridge", condition: .when(platforms: [.iOS])),
             ]),
         .testTarget(name: "GafferDomainTests", dependencies: ["GafferDomain"]),
         .testTarget(name: "GafferDataTests", dependencies: ["GafferDomain", "GafferData"]),
@@ -73,6 +77,9 @@ let package = Package(
         .testTarget(
             name: "FeatureBridgeMacTests",
             dependencies: ["GafferDomain", "FeatureCore", "FeatureBridgeMac"]),
+        .testTarget(
+            name: "FeatureBridgeTests",
+            dependencies: ["GafferDomain", "GafferShare", "FeatureCore", "FeatureBridge"]),
         .testTarget(
             name: "AppShellTests",
             dependencies: [

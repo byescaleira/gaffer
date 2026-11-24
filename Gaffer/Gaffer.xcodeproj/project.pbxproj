@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		A10000000000000000000B01 /* GafferKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000D01 /* GafferKit */; };
+		A10000000000000000001301 /* GafferWidgetKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000001302 /* GafferWidgetKit */; };
+		A10000000000000000001303 /* GafferWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000001304 /* GafferWidgets.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -25,12 +27,34 @@
 			remoteGlobalIDString = A10000000000000000000A01;
 			remoteInfo = Gaffer;
 		};
+		A10000000000000000001305 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000901 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000001306;
+			remoteInfo = GafferWidgets;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A10000000000000000001307 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A10000000000000000001303 /* GafferWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A10000000000000000001002 /* GafferUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GafferUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000001102 /* GafferStoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GafferStoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000F01 /* Gaffer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gaffer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000001304 /* GafferWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GafferWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -40,6 +64,13 @@
 				Info.plist,
 			);
 			target = A10000000000000000000A01 /* Gaffer */;
+		};
+		A10000000000000000001308 /* Exceptions for "GafferWidgets" folder in "GafferWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A10000000000000000001306 /* GafferWidgets */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -60,6 +91,14 @@
 				A10000000000000000000E01 /* Exceptions for "Gaffer" folder in "Gaffer" target */,
 			);
 			path = Gaffer;
+			sourceTree = "<group>";
+		};
+		A10000000000000000001309 /* GafferWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A10000000000000000001308 /* Exceptions for "GafferWidgets" folder in "GafferWidgets" target */,
+			);
+			path = GafferWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -87,6 +126,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1000000000000000000130A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000001301 /* GafferWidgetKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -96,6 +143,7 @@
 				A10000000000000000000601 /* Gaffer */,
 				A10000000000000000001003 /* GafferUITests */,
 				A10000000000000000001103 /* GafferStoreTests */,
+				A10000000000000000001309 /* GafferWidgets */,
 				A10000000000000000000602 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -106,6 +154,7 @@
 				A10000000000000000000F01 /* Gaffer.app */,
 				A10000000000000000001002 /* GafferUITests.xctest */,
 				A10000000000000000001102 /* GafferStoreTests.xctest */,
+				A10000000000000000001304 /* GafferWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -162,10 +211,12 @@
 				A10000000000000000000701 /* Sources */,
 				A10000000000000000000702 /* Frameworks */,
 				A10000000000000000000703 /* Resources */,
+				A10000000000000000001307 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A1000000000000000000130E /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000601 /* Gaffer */,
@@ -177,6 +228,29 @@
 			productName = Gaffer;
 			productReference = A10000000000000000000F01 /* Gaffer.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A10000000000000000001306 /* GafferWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000130B /* Build configuration list for PBXNativeTarget "GafferWidgets" */;
+			buildPhases = (
+				A1000000000000000000130C /* Sources */,
+				A1000000000000000000130A /* Frameworks */,
+				A1000000000000000000130D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000001309 /* GafferWidgets */,
+			);
+			name = GafferWidgets;
+			packageProductDependencies = (
+				A10000000000000000001302 /* GafferWidgetKit */,
+			);
+			productName = GafferWidgets;
+			productReference = A10000000000000000001304 /* GafferWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -198,6 +272,9 @@
 					A10000000000000000001108 = {
 						CreatedOnToolsVersion = 27.0;
 						TestTargetID = A10000000000000000000A01;
+					};
+					A10000000000000000001306 = {
+						CreatedOnToolsVersion = 27.0;
 					};
 				};
 			};
@@ -230,6 +307,7 @@
 				A10000000000000000000A01 /* Gaffer */,
 				A10000000000000000001008 /* GafferUITests */,
 				A10000000000000000001108 /* GafferStoreTests */,
+				A10000000000000000001306 /* GafferWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -250,6 +328,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A10000000000000000000703 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1000000000000000000130D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -280,6 +365,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1000000000000000000130C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -292,6 +384,12 @@
 			isa = PBXTargetDependency;
 			target = A10000000000000000000A01 /* Gaffer */;
 			targetProxy = A10000000000000000001101 /* PBXContainerItemProxy */;
+		};
+		A1000000000000000000130E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = A10000000000000000001306 /* GafferWidgets */;
+			targetProxy = A10000000000000000001305 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -616,6 +714,62 @@
 			};
 			name = Release;
 		};
+		A1000000000000000000130F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_DEBUG_DYLIB = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GafferWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Gaffer;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks @executable_path/../../Frameworks";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.byescaleira.gaffer.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A10000000000000000001310 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_DEBUG_DYLIB = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GafferWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Gaffer;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks @executable_path/../../Frameworks";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.byescaleira.gaffer.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -655,6 +809,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		A1000000000000000000130B /* Build configuration list for PBXNativeTarget "GafferWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000130F /* Debug */,
+				A10000000000000000001310 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -668,6 +831,10 @@
 		A10000000000000000000D01 /* GafferKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = GafferKit;
+		};
+		A10000000000000000001302 /* GafferWidgetKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GafferWidgetKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

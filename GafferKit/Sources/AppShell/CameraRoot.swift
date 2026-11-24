@@ -36,6 +36,7 @@
                     CaptureSettingsSections(
                         mains: model.mains.frequency, source: model.mains.source,
                         slowMotionAvailable: model.isSlowMotionAvailable)
+                    BridgeSettingsSection()
                 }
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {

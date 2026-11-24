@@ -165,3 +165,12 @@ private struct GafferRootView: View {
         }
     }
 }
+
+#if os(iOS)
+    import AppIntents
+    import GafferDomain
+
+    nonisolated struct GafferAppIntents: AppIntentsPackage {
+        static var includedPackages: [any AppIntentsPackage.Type] { [GafferBridgeIntents.self] }
+    }
+#endif
