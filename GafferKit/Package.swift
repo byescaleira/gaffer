@@ -9,7 +9,10 @@ let package = Package(
         .library(name: "GafferWidgetKit", targets: ["GafferDomain", "GafferDesignSystem"]),
         .library(
             name: "GafferKit",
-            targets: ["GafferDomain", "GafferData", "FeatureCore", "FeatureSettings", "AppShell"]),
+            targets: [
+                "GafferDomain", "GafferData", "GafferCapture", "FeatureCore", "FeatureSettings",
+                "AppShell",
+            ]),
     ],
     dependencies: [
         .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0")
@@ -18,6 +21,7 @@ let package = Package(
         .target(name: "GafferDomain"),
         .target(name: "GafferData", dependencies: ["GafferDomain"]),
         .target(name: "GafferDesignSystem", resources: [.copy("Fonts")]),
+        .target(name: "GafferCapture", dependencies: ["GafferDomain"]),
         .target(name: "GafferResource", resources: [.process("Assets")]),
         .target(
             name: "FeatureCore",
@@ -43,6 +47,7 @@ let package = Package(
         .testTarget(name: "GafferDomainTests", dependencies: ["GafferDomain"]),
         .testTarget(name: "GafferDataTests", dependencies: ["GafferDomain", "GafferData"]),
         .testTarget(name: "GafferDesignSystemTests", dependencies: ["GafferDesignSystem"]),
+        .testTarget(name: "GafferCaptureTests", dependencies: ["GafferDomain", "GafferCapture"]),
         .testTarget(name: "GafferResourceTests", dependencies: ["GafferResource"]),
         .testTarget(
             name: "FeatureCoreTests",
