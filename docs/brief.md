@@ -16,6 +16,7 @@ O Gaffer é o chefe de luz do seu iPhone: ele lê a cena e escolhe a exposição
 
 - **Aponte e grave.** A cena é reconhecida no aparelho e o preset certo entra sozinho, com o nome do que foi escolhido na tela.
 - **Nunca no meio do take.** Ao gravar, tudo trava; o original fica em Apple Log 2 com ProRes, no SSD.
+- **Edite no Mac direto do SSD.** O iPhone serve o SSD ao Mac pela rede; o Resolve e o Claude Code trabalham nos arquivos sem que nada fique no disco do Mac.
 - **Uma gravação, todos os formatos.** Vídeo e foto RAW com o mesmo preset, entregues em 16:9, 4:5 e 9:16 seguindo o assunto, mais o guia para a segunda câmera (DJI Osmo Pocket 3).
 
 ## Nome na loja
@@ -40,4 +41,4 @@ Os outros 8 idiomas saem na fase de loja, dentro do limite de 30 caracteres.
 ## Negócio e plataformas
 
 - **Modelo:** pago na App Store. Compra única ou assinatura fica para a fase de loja; a pesquisa aponta compra única (Kino, US$ 19,99) como o caminho de mais confiança.
-- **Plataformas da 1.0:** iPhone 17 Pro ou mais novo, inclusive o dobrável. Os alvos de Mac e visionOS do template ficam só como base, sem recurso próprio na 1.0.
+- **Plataformas da 1.0:** iPhone 17 Pro ou mais novo, inclusive o dobrável. No Mac, o Gaffer é o lado Mac da Ponte com o Mac: monta o SSD servido pelo iPhone para editar no DaVinci Resolve com o Claude Code sem ocupar o disco do Mac. O visionOS mostra só que o Gaffer grava no iPhone.
