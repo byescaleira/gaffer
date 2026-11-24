@@ -22,6 +22,7 @@ let package = Package(
         .target(name: "GafferData", dependencies: ["GafferDomain"]),
         .target(name: "GafferDesignSystem", resources: [.copy("Fonts")]),
         .target(name: "GafferCapture", dependencies: ["GafferDomain"]),
+        .target(name: "GafferShare", dependencies: ["GafferDomain"]),
         .target(name: "GafferResource", resources: [.process("Assets")]),
         .target(
             name: "FeatureCore",
@@ -48,6 +49,7 @@ let package = Package(
         .testTarget(name: "GafferDataTests", dependencies: ["GafferDomain", "GafferData"]),
         .testTarget(name: "GafferDesignSystemTests", dependencies: ["GafferDesignSystem"]),
         .testTarget(name: "GafferCaptureTests", dependencies: ["GafferDomain", "GafferCapture"]),
+        .testTarget(name: "GafferShareTests", dependencies: ["GafferDomain", "GafferShare"]),
         .testTarget(name: "GafferResourceTests", dependencies: ["GafferResource"]),
         .testTarget(
             name: "FeatureCoreTests",
