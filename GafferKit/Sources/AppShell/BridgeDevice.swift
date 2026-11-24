@@ -13,7 +13,8 @@
         static func model(engine: any CameraEngine, takeActivity: TakeActivity) -> BridgeModel {
             let drive = BridgeDrive(
                 isConnected: { [weak engine] in engine?.ssdIdentity() != nil },
-                root: { [weak engine] in engine?.externalRootURL() })
+                root: { [weak engine] in engine?.externalRootURL() },
+                isReachable: { [weak engine] _ in engine?.ssdIdentity() != nil })
             let model = BridgeModel(
                 drive: drive, deviceName: UIDevice.current.name, takeActivity: takeActivity)
             BridgeStopping.stop = { [weak model] in await model?.turnOff() }
