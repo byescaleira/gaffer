@@ -77,11 +77,11 @@ public final class FakeCameraEngine: CameraEngine {
 
     public func send(reading: MeterReading) {
         self.reading = reading
-        readingContinuations.forEach { $0.yield(reading) }
+        for continuation in readingContinuations { continuation.yield(reading) }
     }
 
     public func send(_ event: CameraEvent) {
-        eventContinuations.forEach { $0.yield(event) }
+        for continuation in eventContinuations { continuation.yield(event) }
     }
 
     public func setExposurePoint(_ point: CGPoint) async { exposurePoint = point }
