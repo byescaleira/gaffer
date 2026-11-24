@@ -51,9 +51,9 @@ Tipo `AppRelease` no **banco público** do container `iCloud.gaffer`, um registr
 
 ## O que para no bloqueio
 
-- **A interface:** `UpdateRequiredScreen` substitui o app inteiro (e a janela de Ajustes no Mac), entra e sai com fade (`.opacity`) e usa a animação de abertura em loop. O texto cita as versões ("Version 1.0 is no longer supported. Update to 1.1.0 or later. You can still export your data."); sem política no cache, fica o texto genérico.
-- **Botões:** **Update** abre `https://apps.apple.com/app/id<GafferAppStoreID>`, com o id lido do `Info.plist`; **Export Data** gera um `DataArchive` (`FeatureCore/Export`, todos os itens em JSON) pelo `DataExportModel` e abre o seletor de arquivos (`fileExporter`). Os dados nunca ficam presos. Na simulação aparece também **Stop Simulating**.
-- **Siri, Atalhos e App Intents:** o atalho do template (`NewItemIntent`) só abre o app, que mostra o bloqueio. Intent que grava, quando existir, lê `AppReleaseStore.shared.blocks` e responde com erro pedindo a atualização, sem gravar nada.
+- **A interface:** `UpdateRequiredScreen` substitui o app inteiro (e a janela de Ajustes no Mac), entra e sai com fade (`.opacity`) e usa a animação de abertura em loop. O texto cita as versões ("Version 1.0 is no longer supported. Update to 1.1.0 or later."); sem política no cache, fica o texto genérico.
+- **Botões:** **Update** abre `https://apps.apple.com/app/id<GafferAppStoreID>`, com o id lido do `Info.plist`. Os takes ficam no SSD e no app Arquivos, então não há exportação de dados no app. Na simulação aparece também **Stop Simulating**.
+- **Siri, Atalhos e App Intents:** o app não tem atalhos. Intent que grava, quando existir, lê `AppReleaseStore.shared.blocks` e responde com erro pedindo a atualização, sem gravar nada.
 - **Widgets:** só leem o último dado gravado; tocar abre o app, que mostra o bloqueio.
 
 ## Bloqueio com o app aberto
@@ -79,6 +79,6 @@ Tipo `AppRelease` no **banco público** do container `iCloud.gaffer`, um registr
 
 ## Como testar
 
-1. **Testes:** `AppReleaseTests` (`GafferDomainTests`: comparação de versões, regra dos três estados, cache), `AppReleaseRecordTests` (`GafferDataTests`: leitura do registro) e, em `FeatureCoreTests`, `DataExportModelTests` (exportação e erros), `AppUpdateModelTests` (fontes falsas: bloqueio, cache offline, intervalo de 15 e 1 minuto, aviso uma vez por versão, simulação) e `UpdateHoldModelTests` (abertura livre e bloqueada, bloqueio e liberação com o app aberto, modo avião, estado que vira no meio da transição).
-2. **Debug:** abrir com `-gaffer.developer.update required` e depois `recommended`; conferir a tela, o **Export Data** e o atalho "New Item" abrindo o app no bloqueio.
+1. **Testes:** `AppReleaseTests` (`GafferDomainTests`: comparação de versões, regra dos três estados, cache), `AppReleaseRecordTests` (`GafferDataTests`: leitura do registro) e, em `FeatureCoreTests`, `AppUpdateModelTests` (fontes falsas: bloqueio, cache offline, intervalo de 15 e 1 minuto, aviso uma vez por versão, simulação) e `UpdateHoldModelTests` (abertura livre e bloqueada, bloqueio e liberação com o app aberto, modo avião, estado que vira no meio da transição).
+2. **Debug:** abrir com `-gaffer.developer.update required` e depois `recommended`; conferir a tela e o aviso.
 3. **Bloqueio real:** precisa de configuração Release. Instalada pelo Xcode (assinatura de desenvolvimento) ela lê o ambiente Development; TestFlight e App Store leem Production. No admin, no ambiente certo, gravar a mínima acima da build instalada; abrir o app e ver o bloqueio; ligar o modo avião e reabrir (continua bloqueado); remover a política e voltar ao primeiro plano depois de 1 minuto (solta). Repetir com só a recomendada acima para ver o aviso uma única vez.

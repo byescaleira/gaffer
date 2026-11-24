@@ -8,7 +8,7 @@ extension AppUpdateModel {
         guard let release = cache.release, let installed else {
             return String(
                 appLocalized:
-                    "This version is no longer supported. Update to keep using Gaffer. Your data stays on your device and you can export it now."
+                    "This version is no longer supported. Update to keep using Gaffer. Your takes stay where you recorded them."
             )
         }
         let byBuild = installed.version >= release.minimumVersion
@@ -16,7 +16,7 @@ extension AppUpdateModel {
         let minimum = Self.label(release.minimumVersion, release.minimumBuild, byBuild: byBuild)
         return String(
             appLocalized:
-                "Version \(current) is no longer supported. Update to \(minimum) or later. You can still export your data."
+                "Version \(current) is no longer supported. Update to \(minimum) or later."
         )
     }
 

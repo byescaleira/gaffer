@@ -25,4 +25,10 @@ struct StoreLocationTests {
         #expect(configuration.name == "Gaffer")
         #expect(configuration.url == url)
     }
+
+    @Test func theEmptySchemaStillOpens() throws {
+        let database = try GafferDatabase.open(inMemory: true)
+        #expect(GafferSchemaV1.models.isEmpty)
+        #expect(database.modelContainer.configurations.first?.name == "Gaffer")
+    }
 }

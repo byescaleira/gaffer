@@ -160,7 +160,7 @@ struct AppUpdateModelTests {
         await update.refresh()
         #expect(
             update.requiredMessage
-                == "Version 1.0 is no longer supported. Update to 1.1.0 or later. You can still export your data."
+                == "Version 1.0 is no longer supported. Update to 1.1.0 or later."
         )
         #expect(update.recommendedMessage.contains("1.2.0"))
         #expect(!update.recommendedMessage.contains("("))
