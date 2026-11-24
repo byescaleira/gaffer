@@ -96,6 +96,16 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureBridgeTests"
+               BuildableName = "FeatureBridgeTests"
+               BlueprintName = "FeatureBridgeTests"
+               ReferencedContainer = "container:GafferKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "FeatureCameraTests"
                BuildableName = "FeatureCameraTests"
                BlueprintName = "FeatureCameraTests"
