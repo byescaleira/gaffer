@@ -7,4 +7,4 @@ Análises, canvases e revisões deste projeto no método SPDD (open-spdd). Proce
 
 | ID | Canvas | Estado | Branch | PR |
 | --- | --- | --- | --- | --- |
-| GAF-001 | [canvas](prompt/GAF-001-202611240855-[Feat]-camera-cinema-capture.md) | em andamento | `feature/cinema-capture` | — |
+| GAF-001 | [canvas](prompt/GAF-001-202611240855-[Feat]-camera-cinema-capture.md) | integrado, falta o roteiro no iPhone | `feature/cinema-capture` | sem remoto (merge local) |
