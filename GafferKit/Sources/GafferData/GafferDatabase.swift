@@ -16,10 +16,12 @@ public struct GafferDatabase: RepositoryProvider {
         throws -> GafferDatabase
     {
         let schema = Schema(versionedSchema: GafferSchemaV1.self)
+        let isEmpty = GafferSchemaV1.models.isEmpty
         let database: ModelConfiguration.CloudKitDatabase =
-            inMemory || !cloudSync ? .none : .private(cloudContainer)
+            inMemory || !cloudSync || isEmpty ? .none : .private(cloudContainer)
         let configuration = cloudConfiguration(
-            schema: schema, inMemory: inMemory, database: database, storeURL: storeURL)
+            schema: schema, inMemory: inMemory || isEmpty, database: database,
+            storeURL: isEmpty ? nil : storeURL)
         return GafferDatabase(
             modelContainer: try ModelContainer(
                 for: schema, migrationPlan: GafferMigrationPlan.self,
