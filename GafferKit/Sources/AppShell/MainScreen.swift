@@ -35,7 +35,7 @@ private struct RootScreen: View {
         #if os(iOS)
             CameraRoot()
         #elseif os(macOS)
-            SettingsWindowRoot()
+            BridgeWindowRoot()
         #else
             SettingsStackRoot()
         #endif
