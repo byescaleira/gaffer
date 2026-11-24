@@ -1,4 +1,5 @@
 import FeatureCamera
+import FeatureCore
 import Foundation
 import GafferCapture
 
@@ -43,13 +44,13 @@ enum CameraDevice {
 
         static let uiTestingArgument = "-GafferUITesting"
 
-        static func context() -> CameraContext {
+        static func context(takeActivity: TakeActivity? = nil) -> CameraContext {
             UIDevice.current.isBatteryMonitoringEnabled = true
             let isUITesting = ProcessInfo.processInfo.arguments.contains(uiTestingArgument)
             return CameraContext(
                 mains: isUITesting ? TimeZoneMains() : LocatedMains(),
                 batteryLevel: { batteryPercent(UIDevice.current.batteryLevel) },
-                deviceName: modelIdentifier(machine: machine))
+                deviceName: modelIdentifier(machine: machine), takeActivity: takeActivity)
         }
     #endif
 }

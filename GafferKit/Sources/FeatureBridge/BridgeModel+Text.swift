@@ -45,6 +45,45 @@ extension BridgeModel {
         }
     }
 
+    public var statusSymbol: String {
+        switch state {
+        case .off, .stopped(.user): "desktopcomputer"
+        case .looking: "dot.radiowaves.left.and.right"
+        case .pairing: "lock.shield"
+        case .serving: "externaldrive.connected.to.line.below"
+        case .pausedForTake: "pause.circle"
+        case .stopped: "exclamationmark.triangle"
+        }
+    }
+
+    public var switchFooter: String {
+        if !isOn, !isSSDConnected {
+            return String(appLocalized: "Connect the SSD to serve it to the Mac.")
+        }
+        guard isOn else {
+            return String(appLocalized: "Turned on, Gaffer serves the SSD until you stop it.")
+        }
+        if runsInBackground {
+            return String(
+                appLocalized:
+                    "You can leave Gaffer. The bridge keeps going in a Live Activity, where you can stop it."
+            )
+        }
+        return String(appLocalized: "Keep Gaffer open while the Mac edits. The screen stays on.")
+    }
+
+    public var macValue: String {
+        mac?.name ?? String(appLocalized: "None yet")
+    }
+
+    public var addressValue: String {
+        mac?.address ?? address ?? "—"
+    }
+
+    public var pairingCodeSpoken: String {
+        (pairing?.code ?? "").map(String.init).joined(separator: " ")
+    }
+
     public var settingsValue: String {
         switch state {
         case .off, .stopped: String(appLocalized: "Off")
