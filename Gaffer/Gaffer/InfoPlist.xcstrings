@@ -93,6 +93,72 @@
         }
       }
     },
+    "NSLocalNetworkUsageDescription": {
+      "comment": "Local network permission prompt for the Mac bridge",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer findet dein iPhone und deinen Mac im lokalen Netzwerk, um die SSD auf dem Mac zu öffnen. Nichts geht über das Internet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer finds your iPhone and your Mac on the local network to open the SSD on the Mac. Nothing goes through the internet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer encuentra tu iPhone y tu Mac en la red local para abrir el SSD en el Mac. Nada pasa por internet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer trouve ton iPhone et ton Mac sur le réseau local pour ouvrir le SSD sur le Mac. Rien ne passe par Internet."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer trova il tuo iPhone e il tuo Mac sulla rete locale per aprire l’SSD sul Mac. Niente passa da internet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gafferはローカルネットワーク上でiPhoneとMacを見つけ、MacでSSDを開きます。インターネットは経由しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer는 로컬 네트워크에서 iPhone과 Mac을 찾아 Mac에서 SSD를 엽니다. 인터넷을 거치지 않습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gaffer encontra o seu iPhone e o seu Mac na rede local para abrir o SSD no Mac. Nada passa pela internet."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer находит ваш iPhone и Mac в локальной сети, чтобы открыть SSD на Mac. Ничего не идёт через интернет."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer 会在本地网络中找到你的 iPhone 和 Mac，以便在 Mac 上打开 SSD。不经过互联网。"
+          }
+        }
+      }
+    },
     "NSLocationWhenInUseUsageDescription": {
       "comment": "Location permission prompt",
       "extractionState": "manual",
