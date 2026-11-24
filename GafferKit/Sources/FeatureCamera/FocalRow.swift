@@ -30,6 +30,8 @@ private struct FocalLabel: View {
         Text(verbatim: choice.millimeters)
             .font(.subheadline.weight(.semibold))
             .monospacedDigit()
+            .lineLimit(1)
+            .fixedSize()
             .foregroundStyle(
                 choice.isSelected ? AnyShapeStyle(.background) : AnyShapeStyle(.secondary)
             )

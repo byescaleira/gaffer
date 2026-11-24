@@ -63,9 +63,12 @@ public final class FakeCameraEngine: CameraEngine {
         return capabilities
     }
 
+    public var playsSample = false
+
     public func readings() -> AsyncStream<MeterReading> {
         let (stream, continuation) = AsyncStream<MeterReading>.makeStream()
         readingContinuations.append(continuation)
+        if playsSample { continuation.yield(reading) }
         return stream
     }
 

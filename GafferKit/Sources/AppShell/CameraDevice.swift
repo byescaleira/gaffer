@@ -33,9 +33,11 @@ enum CameraDevice {
     #if os(iOS)
         static func engine() -> any CameraEngine {
             #if targetEnvironment(simulator)
-                FakeCameraEngine()
+                let engine = FakeCameraEngine()
+                engine.playsSample = true
+                return engine
             #else
-                AVCameraEngine()
+                return AVCameraEngine()
             #endif
         }
 

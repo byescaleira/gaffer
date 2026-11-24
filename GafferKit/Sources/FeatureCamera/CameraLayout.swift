@@ -33,14 +33,17 @@ struct CameraStage: View {
     let onSettings: () -> Void
 
     var body: some View {
-        GeometryReader { proxy in
-            let layout = CameraLayout.choose(
-                size: proxy.size, insets: proxy.safeAreaInsets, division: Self.division(in: proxy),
-                isAccessibilitySize: typeSize.isAccessibilitySize)
-            ArrangedCamera(layout: layout, insets: proxy.safeAreaInsets, onSettings: onSettings)
-                .frame(width: proxy.size.width, height: proxy.size.height)
+        GeometryReader { outer in
+            let insets = outer.safeAreaInsets
+            GeometryReader { proxy in
+                let layout = CameraLayout.choose(
+                    size: proxy.size, insets: insets, division: Self.division(in: proxy),
+                    isAccessibilitySize: typeSize.isAccessibilitySize)
+                ArrangedCamera(layout: layout, insets: insets, onSettings: onSettings)
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+            }
+            .ignoresSafeArea()
         }
-        .ignoresSafeArea()
     }
 
     static func division(in proxy: GeometryProxy) -> CGRect? {
@@ -62,7 +65,7 @@ private struct ArrangedCamera: View {
             VStack(spacing: .spaceM) {
                 CameraBand(isNarrow: false)
                 ViewfinderPane()
-                CameraColumn(axis: .horizontal, showsMode: true, onSettings: onSettings)
+                CameraColumn(axis: .horizontal, showsMode: false, onSettings: onSettings)
             }
             .padding(.spaceL)
             .padding(insets)

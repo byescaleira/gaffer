@@ -103,6 +103,8 @@ private struct ReadoutCell: View {
             }
             .font(.caption2.weight(.bold))
             .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
             Text(readout.value)
                 .font(isNarrow ? .amountRow : .amountTitle)
                 .monospacedDigit()
