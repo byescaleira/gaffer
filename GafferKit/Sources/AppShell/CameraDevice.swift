@@ -41,10 +41,13 @@ enum CameraDevice {
             #endif
         }
 
+        static let uiTestingArgument = "-GafferUITesting"
+
         static func context() -> CameraContext {
             UIDevice.current.isBatteryMonitoringEnabled = true
+            let isUITesting = ProcessInfo.processInfo.arguments.contains(uiTestingArgument)
             return CameraContext(
-                mains: LocatedMains(),
+                mains: isUITesting ? TimeZoneMains() : LocatedMains(),
                 batteryLevel: { batteryPercent(UIDevice.current.batteryLevel) },
                 deviceName: modelIdentifier(machine: machine))
         }
