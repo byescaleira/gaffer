@@ -9,7 +9,10 @@ let package = Package(
         .library(name: "GafferWidgetKit", targets: ["GafferDomain", "GafferDesignSystem"]),
         .library(
             name: "GafferKit",
-            targets: ["GafferDomain", "GafferData", "FeatureCore", "FeatureSettings", "AppShell"]),
+            targets: [
+                "GafferDomain", "GafferData", "GafferCapture", "FeatureCore", "FeatureCamera",
+                "FeatureSettings", "AppShell",
+            ]),
     ],
     dependencies: [
         .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0")
@@ -18,6 +21,7 @@ let package = Package(
         .target(name: "GafferDomain"),
         .target(name: "GafferData", dependencies: ["GafferDomain"]),
         .target(name: "GafferDesignSystem", resources: [.copy("Fonts")]),
+        .target(name: "GafferCapture", dependencies: ["GafferDomain"]),
         .target(name: "GafferResource", resources: [.process("Assets")]),
         .target(
             name: "FeatureCore",
@@ -29,20 +33,21 @@ let package = Package(
             name: "FeatureGuides",
             dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore"]),
         .target(
-            name: "FeatureHome",
-            dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore"]),
+            name: "FeatureCamera",
+            dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore", "GafferCapture"]),
         .target(
             name: "FeatureSettings",
             dependencies: ["GafferDomain", "GafferDesignSystem", "GafferResource", "FeatureCore"]),
         .target(
             name: "AppShell",
             dependencies: [
-                "GafferDomain", "GafferData", "GafferDesignSystem", "FeatureCore",
-                "FeatureGuides", "FeatureHome", "FeatureSettings",
+                "GafferDomain", "GafferData", "GafferDesignSystem", "GafferCapture", "FeatureCore",
+                "FeatureGuides", "FeatureCamera", "FeatureSettings",
             ]),
         .testTarget(name: "GafferDomainTests", dependencies: ["GafferDomain"]),
         .testTarget(name: "GafferDataTests", dependencies: ["GafferDomain", "GafferData"]),
         .testTarget(name: "GafferDesignSystemTests", dependencies: ["GafferDesignSystem"]),
+        .testTarget(name: "GafferCaptureTests", dependencies: ["GafferDomain", "GafferCapture"]),
         .testTarget(name: "GafferResourceTests", dependencies: ["GafferResource"]),
         .testTarget(
             name: "FeatureCoreTests",
@@ -54,13 +59,16 @@ let package = Package(
             name: "FeatureGuidesTests",
             dependencies: ["GafferDomain", "GafferData", "FeatureCore", "FeatureGuides"]),
         .testTarget(
-            name: "FeatureHomeTests",
-            dependencies: ["GafferDomain", "GafferData", "FeatureCore", "FeatureHome"]),
+            name: "FeatureCameraTests",
+            dependencies: ["GafferDomain", "GafferCapture", "FeatureCore", "FeatureCamera"]),
         .testTarget(
             name: "FeatureSettingsTests",
             dependencies: ["GafferDomain", "GafferData", "FeatureCore", "FeatureSettings"]),
         .testTarget(
             name: "AppShellTests",
-            dependencies: ["GafferDomain", "GafferData", "FeatureCore", "AppShell"]),
+            dependencies: [
+                "GafferDomain", "GafferData", "GafferCapture", "FeatureCore", "FeatureCamera",
+                "AppShell",
+            ]),
     ]
 )

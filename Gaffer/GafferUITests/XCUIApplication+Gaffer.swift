@@ -12,14 +12,22 @@ extension XCUIApplication {
         windows.firstMatch.frame.width
     }
 
-    func waitForSections() -> Bool {
-        buttons["Settings"].firstMatch.waitForExistence(timeout: 30)
+    private var settingsButton: XCUIElement {
+        #if os(iOS)
+            buttons["Settings"].firstMatch
+        #else
+            buttons["Open Settings"].firstMatch
+        #endif
     }
 
-    #if !os(tvOS)
-        func openSettings() -> Bool {
-            buttons["Settings"].firstMatch.tap()
-            return navigationBars["Settings"].waitForExistence(timeout: 10)
-        }
-    #endif
+    func waitForRoot() -> Bool {
+        let guide = buttons["Continue"].firstMatch
+        if guide.waitForExistence(timeout: 5) { guide.tap() }
+        return settingsButton.waitForExistence(timeout: 30)
+    }
+
+    func openSettings() -> Bool {
+        settingsButton.tap()
+        return navigationBars["Settings"].waitForExistence(timeout: 10)
+    }
 }

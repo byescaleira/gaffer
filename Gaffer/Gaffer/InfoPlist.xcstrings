@@ -1,32 +1,230 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Bundle display name",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Gaffer"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Bundle display name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Gaffer"
           }
         }
       },
-      "shouldTranslate" : false
+      "shouldTranslate": false
     },
-    "CFBundleName" : {
-      "comment" : "Bundle name",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Gaffer"
+    "CFBundleName": {
+      "comment": "Bundle name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Gaffer"
           }
         }
       },
-      "shouldTranslate" : false
+      "shouldTranslate": false
+    },
+    "NSCameraUsageDescription": {
+      "comment": "Camera permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer liest das Licht der Szene und nimmt dein Video in Apple Log 2 auf."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer reads the light of the scene and records your video in Apple Log 2."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer lee la luz de la escena y graba tu vídeo en Apple Log 2."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer lit la lumière de la scène et enregistre ta vidéo en Apple Log 2."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer legge la luce della scena e registra il tuo video in Apple Log 2."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gafferはシーンの光を読み取り、Apple Log 2でビデオを記録します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer는 장면의 빛을 읽고 Apple Log 2로 동영상을 기록합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gaffer lê a luz da cena e grava o seu vídeo em Apple Log 2."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer считывает свет в кадре и записывает видео в Apple Log 2."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer 会读取场景的光线，并以 Apple Log 2 录制你的视频。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "comment": "Location permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer nutzt deinen Standort nur, um die Netzfrequenz (50 oder 60 Hz) zu kennen und einen flimmerfreien Verschluss zu wählen. Er wird nie mit deinen Takes gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer uses where you are only to know the local mains frequency (50 or 60 Hz) and pick a flicker-free shutter. It is never saved with your takes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer usa tu ubicación solo para conocer la frecuencia de la red eléctrica (50 o 60 Hz) y elegir un obturador sin parpadeo. Nunca se guarda en tus tomas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer utilise ta position uniquement pour connaître la fréquence du réseau électrique (50 ou 60 Hz) et choisir un obturateur sans scintillement. Elle n’est jamais enregistrée avec tes prises."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer usa la tua posizione solo per conoscere la frequenza della rete elettrica (50 o 60 Hz) e scegliere un otturatore senza sfarfallio. Non viene mai salvata con le tue riprese."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gafferは現在地を、地域の電源周波数（50または60 Hz）を知り、ちらつかないシャッターを選ぶためだけに使います。テイクに保存されることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer는 지역의 전원 주파수(50 또는 60Hz)를 알고 깜박임 없는 셔터를 고르기 위해서만 위치를 사용합니다. 테이크에는 절대 저장되지 않습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gaffer usa onde você está só para saber a rede elétrica da região (50 ou 60 Hz) e escolher um obturador sem cintilação. Isso nunca é salvo nos seus takes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer использует ваше местоположение только чтобы узнать частоту электросети (50 или 60 Гц) и выбрать выдержку без мерцания. Оно никогда не сохраняется в дублях."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer 仅使用你的位置来了解当地电网频率（50 或 60 Hz），并选择不闪烁的快门。位置绝不会保存到你的拍摄中。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "comment": "Microphone permission prompt",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer nimmt den Ton zu deinen Takes auf."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer records sound with your takes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer graba el sonido junto con tus tomas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer enregistre le son avec tes prises."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer registra l’audio insieme alle tue riprese."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gafferはテイクと一緒に音声を記録します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer는 테이크와 함께 소리를 녹음합니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Gaffer grava o som junto com os seus takes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer записывает звук вместе с дублями."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaffer 会在拍摄时同时录制声音。"
+          }
+        }
+      }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

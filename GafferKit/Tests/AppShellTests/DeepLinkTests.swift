@@ -5,10 +5,9 @@ import Testing
 
 struct DeepLinkTests {
     @Test(arguments: [
-        ("gaffer://items/new", DeepLink.route(.item(id: nil), in: .home)),
-        ("gaffer://items/abc", DeepLink.route(.item(id: "abc"), in: .home)),
-        ("gaffer://settings", DeepLink.section(.settings)),
-        ("gaffer://unknown", DeepLink.section(.home)),
+        ("gaffer://settings", DeepLink.settings),
+        ("gaffer://items/new", DeepLink.root),
+        ("gaffer://unknown", DeepLink.root),
     ])
     func opensTheRightPlace(link: String, expected: DeepLink) throws {
         let url = try #require(URL(string: link))

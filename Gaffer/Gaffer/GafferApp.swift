@@ -1,4 +1,3 @@
-import AppIntents
 import AppShell
 import FeatureCore
 import FeatureSettings
@@ -21,7 +20,6 @@ struct GafferApp: App {
         let settings = SettingsModel()
         _settings = State(initialValue: settings)
         _bootstrap = State(initialValue: GafferBootstrap())
-        NewItemIntent.open = { GafferServices.shared.pendingURL = $0 }
     }
 
     var body: some Scene {
@@ -36,7 +34,6 @@ struct GafferApp: App {
             Settings {
                 GafferSettingsWindow()
                     .environment(bootstrap.update)
-                    .environment(bootstrap.export)
                     .featureFlags(bootstrap.flags)
                     .gafferSettings(settings)
             }
@@ -47,7 +44,6 @@ struct GafferApp: App {
 @MainActor @Observable
 private final class GafferBootstrap {
     private(set) var database: GafferDatabase?
-    private(set) var export: DataExportModel?
     private(set) var error: String?
     let flags: FeatureFlags
     let update: AppUpdateModel
@@ -76,14 +72,8 @@ private final class GafferBootstrap {
             let database = try await GafferServices.shared.database(
                 cloudSync: GafferServices.launchCloudSync && !update.isRequired)
             self.database = database
-            export = DataExportModel(repositories: database.repositories)
             Task { await flags.refresh() }
             await hold.attach([])
-            #if DEBUG
-                if UserDefaults.standard.bool(forKey: "gaffer.developer.showcase") {
-                    try? await ShowcaseData.seed(database.repositories)
-                }
-            #endif
         } catch {
             self.error = error.localizedDescription
         }
@@ -116,7 +106,6 @@ private struct GafferRootView: View {
         Group {
             if update.isRequired {
                 UpdateRequiredScreen()
-                    .environment(bootstrap.export)
                     .transition(.opacity)
             } else if let window {
                 MainScreen().gafferWindow(window).environment(launch)
@@ -150,17 +139,5 @@ private struct GafferRootView: View {
                 launch.finish(.database)
             }
         }
-    }
-}
-
-struct GafferShortcuts: AppShortcutsProvider {
-    static var appShortcuts: [AppShortcut] {
-        AppShortcut(
-            intent: NewItemIntent(),
-            phrases: [
-                "Add an item in \(.applicationName)",
-                "Create an item in \(.applicationName)",
-            ],
-            shortTitle: "New Item", systemImageName: "plus.circle")
     }
 }
