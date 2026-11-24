@@ -7,14 +7,34 @@ public struct NFSProgram: Sendable {
     let handles: ShareHandles
     let readOnly: Bool
     let verifier: UInt64
+    let meter: TransferMeter
 
     public init(
         handles: ShareHandles, readOnly: Bool,
-        verifier: UInt64 = UInt64(Date.now.timeIntervalSince1970)
+        verifier: UInt64 = UInt64(Date.now.timeIntervalSince1970),
+        meter: TransferMeter = TransferMeter()
     ) {
         self.handles = handles
         self.readOnly = readOnly
         self.verifier = verifier
+        self.meter = meter
+    }
+
+    public static func refusal(_ status: NFSStatus, procedure: UInt32) -> RPCAccept {
+        let emptyAttributes: Int
+        switch procedure {
+        case 0: return .success(Data())
+        case 1: emptyAttributes = 0
+        case 3, 4, 5, 6, 16, 17, 18, 19, 20: emptyAttributes = 1
+        case 2, 7, 8, 9, 10, 11, 12, 13, 21: emptyAttributes = 2
+        case 15: emptyAttributes = 3
+        case 14: emptyAttributes = 4
+        default: return .procedureUnavailable
+        }
+        var writer = XDRWriter()
+        writer.uint32(status.rawValue)
+        for _ in 0..<emptyAttributes { writer.bool(false) }
+        return .success(writer.data)
     }
 
     public func handle(procedure: UInt32, arguments: XDRReader) async -> RPCAccept {

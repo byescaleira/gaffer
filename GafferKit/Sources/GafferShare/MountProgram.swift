@@ -8,13 +8,19 @@ public struct MountProgram: Sendable {
 
     public init() {}
 
-    public func handle(procedure: UInt32, arguments: XDRReader) -> RPCAccept {
+    public func handle(procedure: UInt32, arguments: XDRReader, access: ShareAccess = .serve)
+        -> RPCAccept
+    {
         var reader = arguments
         var writer = XDRWriter()
-        switch procedure {
-        case 0, 3, 4:
+        switch (procedure, access) {
+        case (0, _), (3, _), (4, _):
             return .success(Data())
-        case 1:
+        case (1, .refused):
+            writer.uint32(NFSStatus.access.rawValue)
+        case (1, .paused):
+            writer.uint32(NFSStatus.jukebox.rawValue)
+        case (1, .serve):
             guard let path = try? reader.string(limit: 1024) else { return .garbageArguments }
             guard path == Self.exportPath || path.isEmpty else {
                 writer.uint32(NFSStatus.noEntry.rawValue)
@@ -24,9 +30,9 @@ public struct MountProgram: Sendable {
             writer.opaque(ShareHandles.rootHandle)
             writer.uint32(1)
             writer.uint32(1)
-        case 2:
+        case (2, _), (5, .refused):
             writer.bool(false)
-        case 5:
+        case (5, _):
             writer.bool(true)
             writer.string(Self.exportPath)
             writer.bool(false)

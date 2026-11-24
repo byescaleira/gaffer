@@ -9,6 +9,7 @@ extension NFSProgram {
         do throws(NFSStatus) {
             let path = try await handles.path(for: handle)
             let result = try FileIO.read(path, offset: offset, count: count)
+            meter.addRead(result.data.count)
             writer.uint32(0)
             writer.postOp(FileIO.attributesIfPresent(path))
             writer.uint32(UInt32(result.data.count))
@@ -33,6 +34,7 @@ extension NFSProgram {
             try writable()
             let path = try await handles.path(for: handle)
             let written = try FileIO.write(path, offset: offset, data: data, sync: stable != 0)
+            meter.addWritten(written)
             writer.uint32(0)
             writer.wcc(before: before, after: FileIO.attributesIfPresent(path))
             writer.uint32(UInt32(written))

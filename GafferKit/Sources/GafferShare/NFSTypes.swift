@@ -23,6 +23,7 @@ public enum NFSStatus: UInt32, Error, Sendable {
     case notSupported = 10004
     case tooSmall = 10005
     case serverFault = 10006
+    case jukebox = 10008
 
     public init(errno code: Int32) {
         switch code {

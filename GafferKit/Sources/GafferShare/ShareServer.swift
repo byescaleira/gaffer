@@ -5,8 +5,8 @@ import Synchronization
 
 public enum ShareEvent: Sendable, Equatable {
     case ready(port: UInt16)
-    case connected(host: String, name: String?)
-    case rejected(host: String)
+    case connected(address: String, name: String?)
+    case rejected(address: String)
     case stopped
     case failed
 }
@@ -17,37 +17,70 @@ public final class ShareServer: Sendable {
     public let events: AsyncStream<ShareEvent>
     public let meter: TransferMeter
     private let continuation: AsyncStream<ShareEvent>.Continuation
+    private let control: ShareControl
     private let core: ShareServerCore
 
     public init(
-        root: URL, readOnly: Bool, port: UInt16 = defaultPort, pinnedHost: String? = nil,
+        port: UInt16 = defaultPort, readOnly: Bool = false,
         handleStorage: URL? = ShareHandles.defaultStorage, admitsLoopback: Bool = false
     ) {
         (events, continuation) = AsyncStream.makeStream()
         let meter = TransferMeter()
+        let control = ShareControl(admitsLoopback: admitsLoopback)
         self.meter = meter
+        self.control = control
         core = ShareServerCore(
-            router: ShareRouter(root: root, readOnly: readOnly, handleStorage: handleStorage),
-            port: port,
-            gate: SharePeerGate(pinnedHost: pinnedHost, admitsLoopback: admitsLoopback),
+            port: port, readOnly: readOnly, handleStorage: handleStorage, control: control,
             meter: meter, emit: continuation)
     }
 
-    public func start() async {
-        await core.start()
+    public func start(root: URL, allowed: Set<String>) async {
+        control.update {
+            $0.allowed = allowed
+            $0.isPaused = false
+        }
+        meter.reset()
+        await core.start(root: root)
     }
 
     public func stop() async {
         await core.stop()
-        await core.router.saveHandles()
     }
 
-    public var pinnedHost: String? {
-        get async { await core.gate.pinnedHost }
+    public func pause() {
+        control.update { $0.isPaused = true }
     }
 
-    public func allowAnotherMac() async {
-        await core.forgetPinnedHost()
+    public func resume() {
+        control.update { $0.isPaused = false }
+    }
+
+    public var isPaused: Bool {
+        control.gate.isPaused
+    }
+
+    public func setAllowed(_ addresses: Set<String>) {
+        control.update { $0.allowed = addresses }
+    }
+
+    public var allowed: Set<String> {
+        control.gate.allowed
+    }
+}
+
+final class ShareControl: Sendable {
+    private let state: Mutex<SharePeerGate>
+
+    init(admitsLoopback: Bool) {
+        state = Mutex(SharePeerGate(admitsLoopback: admitsLoopback))
+    }
+
+    var gate: SharePeerGate {
+        state.withLock { $0 }
+    }
+
+    func update(_ change: (inout SharePeerGate) -> Void) {
+        state.withLock { change(&$0) }
     }
 }
 
@@ -96,37 +129,45 @@ private final class RecordConnection: Sendable {
 }
 
 private actor ShareServerCore {
-    let router: ShareRouter
     let port: UInt16
+    let readOnly: Bool
+    let handleStorage: URL?
+    let control: ShareControl
     let meter: TransferMeter
-    var gate: SharePeerGate
     private let emit: AsyncStream<ShareEvent>.Continuation
     private let queue = DispatchQueue(label: "gaffer.share")
+    private var router: ShareRouter?
+    private var scopedRoot: URL?
     private var listener: NWListener?
     private var connections: [ObjectIdentifier: RecordConnection] = [:]
 
     init(
-        router: ShareRouter, port: UInt16, gate: SharePeerGate, meter: TransferMeter,
-        emit: AsyncStream<ShareEvent>.Continuation
+        port: UInt16, readOnly: Bool, handleStorage: URL?, control: ShareControl,
+        meter: TransferMeter, emit: AsyncStream<ShareEvent>.Continuation
     ) {
-        self.router = router
         self.port = port
+        self.readOnly = readOnly
+        self.handleStorage = handleStorage
+        self.control = control
         self.meter = meter
-        self.gate = gate
         self.emit = emit
     }
 
-    func start() {
-        stop()
+    func start(root: URL) async {
+        await stop()
+        if root.startAccessingSecurityScopedResource() { scopedRoot = root }
         let parameters = NWParameters.tcp
         parameters.includePeerToPeer = false
         parameters.prohibitedInterfaceTypes = [.cellular]
-        guard let endpointPort = NWEndpoint.Port(rawValue: port),
+        guard let endpointPort = port == 0 ? .any : NWEndpoint.Port(rawValue: port),
             let listener = try? NWListener(using: parameters, on: endpointPort)
         else {
+            releaseScope()
             emit.yield(.failed)
             return
         }
+        router = ShareRouter(
+            root: root, readOnly: readOnly, handleStorage: handleStorage, meter: meter)
         listener.stateUpdateHandler = { [weak self, emit] state in
             switch state {
             case .ready: emit.yield(.ready(port: listener.port?.rawValue ?? 0))
@@ -141,15 +182,19 @@ private actor ShareServerCore {
         listener.start(queue: queue)
     }
 
-    func stop() {
+    func stop() async {
         listener?.cancel()
         listener = nil
         for connection in connections.values { connection.connection.cancel() }
         connections = [:]
+        await router?.saveHandles()
+        router = nil
+        releaseScope()
     }
 
-    func forgetPinnedHost() {
-        gate = SharePeerGate(admitsLoopback: gate.admitsLoopback)
+    private func releaseScope() {
+        scopedRoot?.stopAccessingSecurityScopedResource()
+        scopedRoot = nil
     }
 
     private func listenerEnded(_ state: NWListener.State) {
@@ -158,21 +203,18 @@ private actor ShareServerCore {
 
     private func accept(_ connection: RecordConnection) {
         connection.connection.start(queue: queue)
-        guard
-            gate.admits(
-                host: connection.host, isLoopback: connection.isLoopback,
-                isLocal: connection.isLocal)
+        guard let router,
+            control.gate.connects(isLoopback: connection.isLoopback, isLocal: connection.isLocal)
         else {
-            emit.yield(.rejected(host: connection.host))
+            emit.yield(.rejected(address: connection.host))
             connection.connection.cancel()
             return
         }
         connections[ObjectIdentifier(connection)] = connection
-        let router = router
-        let meter = meter
+        let control = control
         let emit = emit
         Task.detached { [weak self] in
-            await Self.serve(connection, router: router, meter: meter, emit: emit)
+            await Self.serve(connection, router: router, control: control, emit: emit)
             await self?.drop(connection)
         }
     }
@@ -183,13 +225,17 @@ private actor ShareServerCore {
     }
 
     private static func serve(
-        _ connection: RecordConnection, router: ShareRouter, meter: TransferMeter,
+        _ connection: RecordConnection, router: ShareRouter, control: ShareControl,
         emit: AsyncStream<ShareEvent>.Continuation
     ) async {
         var assembler = RecordAssembler()
         let inFlight = InFlightCalls()
+        let host = connection.host
+        let isLoopback = connection.isLoopback
+        let isLocal = connection.isLocal
         var isAnnounced = false
         var isNamed = false
+        var isRefused = false
         while let header = await connection.read(exactly: 4),
             let marking = try? RecordMarking.header(header),
             marking.length <= RecordAssembler.defaultLimit,
@@ -202,18 +248,23 @@ private actor ShareServerCore {
                 return
             }
             guard let record = added else { continue }
-            let name = (try? RPCCall(record))?.machineName
-            if !isAnnounced || (!isNamed && name != nil) {
-                isAnnounced = true
-                isNamed = name != nil
-                emit.yield(.connected(host: connection.host, name: name))
+            let access = control.gate.access(host: host, isLoopback: isLoopback, isLocal: isLocal)
+            if access == .refused {
+                if !isRefused { emit.yield(.rejected(address: host)) }
+                isRefused = true
+            } else {
+                let name = (try? RPCCall(record))?.machineName
+                if isRefused || !isAnnounced || (!isNamed && name != nil) {
+                    isAnnounced = true
+                    isNamed = name != nil
+                    emit.yield(.connected(address: host, name: name))
+                }
+                isRefused = false
             }
-            meter.add(record.count)
             guard inFlight.begin() else { return }
             Task {
                 defer { inFlight.end() }
-                guard let reply = await router.reply(to: record) else { return }
-                meter.add(reply.count)
+                guard let reply = await router.reply(to: record, access: access) else { return }
                 connection.send(reply)
             }
         }

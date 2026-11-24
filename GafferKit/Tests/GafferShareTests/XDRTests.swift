@@ -52,29 +52,54 @@ struct XDRTests {
         }
     }
 
-    @Test func peerGatePinsTheFirstLocalHost() {
-        var gate = SharePeerGate()
-        let admitted1 = gate.admits(host: "8.8.8.8", isLoopback: false, isLocal: false)
-        #expect(!admitted1)
-        let admitted2 = gate.admits(host: "192.168.1.20", isLoopback: false, isLocal: true)
-        #expect(admitted2)
-        #expect(gate.pinnedHost == "192.168.1.20")
-        let admitted3 = gate.admits(host: "192.168.1.30", isLoopback: false, isLocal: true)
-        #expect(!admitted3)
-        let admitted4 = gate.admits(host: "127.0.0.1", isLoopback: true, isLocal: true)
-        #expect(!admitted4)
-        var harness = SharePeerGate(admitsLoopback: true)
-        let admitted5 = harness.admits(host: "127.0.0.1", isLoopback: true, isLocal: true)
-        #expect(admitted5)
-        #expect(harness.pinnedHost == nil)
+    @Test func peerGateAdmitsOnlyAllowedLocalHosts() {
+        var gate = SharePeerGate(allowed: ["192.168.1.20", "8.8.8.8"])
+        #expect(!gate.connects(isLoopback: false, isLocal: false))
+        #expect(gate.access(host: "8.8.8.8", isLoopback: false, isLocal: false) == .refused)
+        #expect(gate.connects(isLoopback: false, isLocal: true))
+        #expect(gate.access(host: "192.168.1.20", isLoopback: false, isLocal: true) == .serve)
+        #expect(gate.access(host: "192.168.1.30", isLoopback: false, isLocal: true) == .refused)
+        #expect(!gate.connects(isLoopback: true, isLocal: true))
+        gate.allowed.insert("127.0.0.1")
+        #expect(gate.access(host: "127.0.0.1", isLoopback: true, isLocal: true) == .refused)
+        gate.isPaused = true
+        #expect(gate.access(host: "192.168.1.20", isLoopback: false, isLocal: true) == .paused)
+        #expect(gate.access(host: "192.168.1.30", isLoopback: false, isLocal: true) == .refused)
+        let harness = SharePeerGate(allowed: ["127.0.0.1"], admitsLoopback: true)
+        #expect(harness.connects(isLoopback: true, isLocal: true))
+        #expect(harness.access(host: "127.0.0.1", isLoopback: true, isLocal: true) == .serve)
+        let unlisted = SharePeerGate(admitsLoopback: true)
+        #expect(unlisted.access(host: "127.0.0.1", isLoopback: true, isLocal: true) == .refused)
     }
 
     @Test func theMeterAddsBytesFromManyTasks() async {
         let meter = TransferMeter()
         await withTaskGroup(of: Void.self) { group in
-            for _ in 0..<100 { group.addTask { meter.add(10) } }
+            for _ in 0..<100 {
+                group.addTask {
+                    meter.addRead(10)
+                    meter.addWritten(3)
+                }
+            }
         }
-        meter.add(-5)
-        #expect(meter.bytes == 1000)
+        meter.addRead(-5)
+        meter.addWritten(-5)
+        #expect(meter.bytesRead == 1000)
+        #expect(meter.bytesWritten == 300)
+    }
+
+    @Test func theMeterMeasuresBytesPerSecondBetweenSamples() {
+        let start = ContinuousClock.now
+        let meter = TransferMeter(now: start)
+        meter.addRead(3000)
+        meter.addWritten(1000)
+        let first = meter.sample(at: start + .seconds(2))
+        #expect(first == ShareMeter(bytesRead: 3000, bytesWritten: 1000, bytesPerSecond: 2000))
+        #expect(first.bytesTransferred == 4000)
+        let idle = meter.sample(at: start + .seconds(3))
+        #expect(idle.bytesPerSecond == 0)
+        #expect(idle.bytesRead == 3000)
+        meter.reset(at: start + .seconds(4))
+        #expect(meter.sample(at: start + .seconds(5)) == .zero)
     }
 }

@@ -6,16 +6,18 @@ struct ShareClient {
     let router: ShareRouter
     let folder: URL
 
+    let meter = TransferMeter()
+
     init(readOnly: Bool = false) throws {
         folder = FileManager.default.temporaryDirectory
             .appending(path: "GafferShare-\(UUID().uuidString)", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        router = ShareRouter(root: folder, readOnly: readOnly)
+        router = ShareRouter(root: folder, readOnly: readOnly, meter: meter)
     }
 
     func call(
         program: UInt32 = 100_003, version: UInt32 = 3, procedure: UInt32,
-        _ build: (inout XDRWriter) -> Void = { _ in }
+        access: ShareAccess = .serve, _ build: (inout XDRWriter) -> Void = { _ in }
     ) async throws -> XDRReader {
         var writer = XDRWriter()
         writer.uint32(42)
@@ -29,7 +31,7 @@ struct ShareClient {
         writer.uint32(0)
         writer.opaque(Data())
         build(&writer)
-        let reply = try #require(await router.reply(to: writer.data))
+        let reply = try #require(await router.reply(to: writer.data, access: access))
         var reader = XDRReader(reply)
         let read1 = try reader.uint32()
         #expect(read1 == 42)
