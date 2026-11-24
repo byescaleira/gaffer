@@ -13,6 +13,7 @@ public struct CameraContext {
     public var sleep: @Sendable (Duration) async throws -> Void
     public var now: @Sendable () -> Date
     public var deviceName: String
+    public var takeActivity: TakeActivity?
 
     @MainActor
     public init(
@@ -22,13 +23,15 @@ public struct CameraContext {
             try await Task.sleep(for: $0)
         },
         now: @escaping @Sendable () -> Date = { Date() },
-        deviceName: String = "iPhone"
+        deviceName: String = "iPhone",
+        takeActivity: TakeActivity? = nil
     ) {
         self.mains = mains
         self.batteryLevel = batteryLevel
         self.sleep = sleep
         self.now = now
         self.deviceName = deviceName
+        self.takeActivity = takeActivity
     }
 }
 
@@ -38,7 +41,9 @@ public final class CameraModel {
     public static let biasRange: ClosedRange<Float> = -1...1
     public static let biasStep: Float = 1.0 / 3.0
 
-    public internal(set) var phase: CameraPhase = .reading
+    public internal(set) var phase: CameraPhase = .reading {
+        didSet { context.takeActivity?.update(isRecording: phase == .recording) }
+    }
     public internal(set) var reading: MeterReading = .empty
     public internal(set) var notice: PreflightNotice?
     public internal(set) var lens: Lens = .mm24

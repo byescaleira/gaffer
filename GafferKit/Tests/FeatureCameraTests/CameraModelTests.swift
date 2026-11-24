@@ -215,3 +215,21 @@ struct CameraModelTests {
         #expect(harness.engine.lens == .mm48)
     }
 }
+
+@MainActor
+struct TakeActivityTests {
+    @Test func publishesTheTakeToTheRestOfTheApp() async throws {
+        let activity = TakeActivity()
+        let engine = FakeCameraEngine()
+        engine.playsSample = true
+        let settings = CaptureSettings(
+            defaults: try #require(UserDefaults(suiteName: "take-\(UUID().uuidString)")))
+        let model = CameraModel(
+            engine: engine, settings: settings, context: CameraContext(takeActivity: activity))
+        await model.start()
+        await model.toggleRecording()
+        #expect(activity.isRecording)
+        await model.toggleRecording()
+        #expect(!activity.isRecording)
+    }
+}
