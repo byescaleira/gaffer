@@ -106,6 +106,14 @@ public final class FakeCameraEngine: CameraEngine {
 
     public func ssdIdentity() -> String? { ssdFreeBytes == nil ? nil : "fake-ssd" }
 
+    public func externalRootURL() -> URL? {
+        guard ssdFreeBytes != nil else { return nil }
+        let root = FileManager.default.temporaryDirectory.appending(
+            path: "GafferSSD", directoryHint: .isDirectory)
+        try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        return root
+    }
+
     public func startRecording(name: TakeName, destination: RecordingDestination) async throws
         -> LockedSettings
     {

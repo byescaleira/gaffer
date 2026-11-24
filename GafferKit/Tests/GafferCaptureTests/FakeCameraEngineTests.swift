@@ -34,4 +34,12 @@ struct FakeCameraEngineTests {
         #expect(await engine.storage(destination: .iPhone)?.freeBytes == 170_000_000_000)
         #expect(engine.ssdIdentity() == nil)
     }
+
+    @Test func servesAFolderOnlyWithTheSSD() throws {
+        let engine = FakeCameraEngine()
+        let root = try #require(engine.externalRootURL())
+        #expect(FileManager.default.fileExists(atPath: root.path(percentEncoded: false)))
+        engine.ssdFreeBytes = nil
+        #expect(engine.externalRootURL() == nil)
+    }
 }

@@ -35,6 +35,17 @@ enum TakeFiles {
         return TakeTarget(movie: movie, sidecars: [sidecarURL(beside: movie)], scoped: [])
     }
 
+    static func cameraRoot(of movie: URL) -> URL {
+        var folder = movie.deletingLastPathComponent()
+        while folder.pathComponents.count > 1 {
+            if folder.lastPathComponent.uppercased() == dcimFolder { return folder }
+            folder = folder.deletingLastPathComponent()
+        }
+        return movie.deletingLastPathComponent()
+    }
+
+    static let dcimFolder = "DCIM"
+
     static func renamedURL(_ reserved: URL, name: TakeName) -> URL {
         reserved.deletingLastPathComponent().appending(path: name.fileStem)
             .appendingPathExtension(movieExtension)
@@ -101,6 +112,17 @@ enum TakeFiles {
         }
 
         public func ssdIdentity() -> String? { connectedSSD.map(Self.identity) }
+
+        public func externalRootURL() -> URL? {
+            guard let ssd = connectedSSD, ssdAllowed,
+                let movie = try? ssd.nextAvailableURLs(withPathExtensions: [
+                    TakeFiles.movieExtension
+                ]).first
+            else { return nil }
+            rootScope?.stopAccessingSecurityScopedResource()
+            rootScope = movie.startAccessingSecurityScopedResource() ? movie : nil
+            return TakeFiles.cameraRoot(of: movie)
+        }
 
         func requestExternalStorageAccess() async -> Bool {
             switch AVExternalStorageDevice.authorizationStatus {

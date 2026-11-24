@@ -93,6 +93,7 @@ public protocol CameraEngine: AnyObject {
     func select(lens: Lens) async throws
     func storage(destination: RecordingDestination) async -> StorageStatus?
     func ssdIdentity() -> String?
+    func externalRootURL() -> URL?
     func startRecording(name: TakeName, destination: RecordingDestination) async throws
         -> LockedSettings
     func stopRecording() async throws -> TakeResult

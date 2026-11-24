@@ -26,6 +26,16 @@ struct TakeFilesTests {
         #expect(movie.path() == "/Documents/A001/A001_C001-3.mov")
     }
 
+    @Test func cameraRootIsTheDCIMFolder() {
+        let movie = URL(fileURLWithPath: "/Volumes/SSD/DCIM/100APPLE/IMG_0001.mov")
+        #expect(TakeFiles.cameraRoot(of: movie).path() == "/Volumes/SSD/DCIM/")
+    }
+
+    @Test func cameraRootFallsBackToTheTakeFolder() {
+        let movie = URL(fileURLWithPath: "/Volumes/SSD/Takes/IMG_0001.mov")
+        #expect(TakeFiles.cameraRoot(of: movie).path() == "/Volumes/SSD/Takes/")
+    }
+
     @Test func sidecarSitsBesideTheMovie() {
         let movie = URL(fileURLWithPath: "/Volumes/SSD/DCIM/100APPLE/IMG_0001.mov")
         #expect(
