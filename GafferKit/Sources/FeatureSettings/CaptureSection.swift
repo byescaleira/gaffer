@@ -56,7 +56,7 @@ public struct CaptureSettingsSections: View {
                 }
             }
         } header: {
-            Text("Light")
+            Text("Light (lighting)")
         } footer: {
             Text(
                 "The mains frequency sets the flicker-free shutter: 1/50 in Europe, 1/60 in Brazil."
