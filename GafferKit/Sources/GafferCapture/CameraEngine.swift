@@ -40,6 +40,7 @@ public enum CameraEvent: Equatable, Sendable {
     case audioSignal(Bool)
     case recordingFinished(TakeResult)
     case primaryAction
+    case lensSelected(Lens)
 }
 
 public struct CameraPermissions: Equatable, Sendable {
