@@ -22,3 +22,6 @@ Cada decisão que molda o Gaffer além de uma única mudança ganha um registro 
 | ADR | Título | Estado |
 | --- | --- | --- |
 | [0001](0001-record-architecture-decisions.md) | Registrar decisões em ADRs | Aceito |
+| [0002](0002-camera-is-the-root-on-iphone.md) | Camera is the root on iPhone | Aceito |
+| [0003](0003-take-sidecar-json.md) | One versioned JSON sidecar per take | Aceito |
+| [0004](0004-location-only-for-mains-frequency.md) | Location only for the mains frequency | Aceito |
