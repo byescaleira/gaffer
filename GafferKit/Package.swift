@@ -36,16 +36,13 @@ let package = Package(
             name: "FeatureCamera",
             dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore", "GafferCapture"]),
         .target(
-            name: "FeatureHome",
-            dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore"]),
-        .target(
             name: "FeatureSettings",
             dependencies: ["GafferDomain", "GafferDesignSystem", "GafferResource", "FeatureCore"]),
         .target(
             name: "AppShell",
             dependencies: [
-                "GafferDomain", "GafferData", "GafferDesignSystem", "FeatureCore",
-                "FeatureGuides", "FeatureHome", "FeatureSettings",
+                "GafferDomain", "GafferData", "GafferDesignSystem", "GafferCapture", "FeatureCore",
+                "FeatureGuides", "FeatureCamera", "FeatureSettings",
             ]),
         .testTarget(name: "GafferDomainTests", dependencies: ["GafferDomain"]),
         .testTarget(name: "GafferDataTests", dependencies: ["GafferDomain", "GafferData"]),
@@ -65,13 +62,13 @@ let package = Package(
             name: "FeatureCameraTests",
             dependencies: ["GafferDomain", "GafferCapture", "FeatureCore", "FeatureCamera"]),
         .testTarget(
-            name: "FeatureHomeTests",
-            dependencies: ["GafferDomain", "GafferData", "FeatureCore", "FeatureHome"]),
-        .testTarget(
             name: "FeatureSettingsTests",
             dependencies: ["GafferDomain", "GafferData", "FeatureCore", "FeatureSettings"]),
         .testTarget(
             name: "AppShellTests",
-            dependencies: ["GafferDomain", "GafferData", "FeatureCore", "AppShell"]),
+            dependencies: [
+                "GafferDomain", "GafferData", "GafferCapture", "FeatureCore", "FeatureCamera",
+                "AppShell",
+            ]),
     ]
 )

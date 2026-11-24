@@ -28,10 +28,8 @@ struct DeepLinks: ViewModifier {
     private func handle(_ url: URL) {
         guard DeepLink.handles(url) else { return }
         switch DeepLink(url: url) {
-        case .section(let section):
-            navigation.selectedSection = section
-        case .route(let route, let section):
-            navigation.open(route, in: section)
+        case .root: navigation.closeSettings()
+        case .settings: navigation.openSettings()
         }
     }
 }

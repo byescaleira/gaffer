@@ -5,13 +5,12 @@ final class LaunchTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    @MainActor func testLaunchShowsHomeAndOpensSettings() {
+    @MainActor func testLaunchShowsTheRootAndOpensSettings() {
         let app = XCUIApplication.gaffer()
         app.launch()
-        XCTAssertTrue(app.waitForSections())
-        XCTAssertTrue(app.buttons["Home"].firstMatch.exists)
-        capture(app, "home")
-        #if !os(tvOS)
+        XCTAssertTrue(app.waitForRoot())
+        capture(app, "root")
+        #if os(iOS) || os(visionOS)
             XCTAssertTrue(app.openSettings())
             capture(app, "settings")
         #endif

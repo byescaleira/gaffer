@@ -87,13 +87,14 @@ private struct ThemeCanvasRow: View {
 
 private struct ThemeCanvasTabBar: View {
     @Environment(\.appTint) private var appTint
+    private static let symbols = ["house", "gearshape"]
 
     var body: some View {
         HStack(spacing: .spaceS) {
             HStack(spacing: .spaceM) {
-                ForEach(AppSection.allCases) { section in
-                    Image(systemName: section.systemImage)
-                        .foregroundStyle(section == .home ? appTint : Color.secondary)
+                ForEach(Self.symbols, id: \.self) { symbol in
+                    Image(systemName: symbol)
+                        .foregroundStyle(symbol == Self.symbols.first ? appTint : Color.secondary)
                 }
             }
             .padding(.horizontal, .spaceM)

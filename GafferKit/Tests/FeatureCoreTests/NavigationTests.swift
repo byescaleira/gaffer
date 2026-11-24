@@ -4,30 +4,19 @@ import Testing
 
 @MainActor
 struct NavigationTests {
-    @Test func pushesInCompactWidth() {
+    @Test func opensAndClosesSettings() {
         let navigation = GafferNavigation()
-        navigation.open(.item(id: nil), in: .home, beside: false)
-        #expect(navigation.paths[.home] == [.item(id: nil)])
-        navigation.close(in: .home, inspecting: false)
-        #expect(navigation.paths[.home]?.isEmpty == true)
+        navigation.openSettings()
+        #expect(navigation.isShowingSettings)
+        navigation.closeSettings()
+        #expect(!navigation.isShowingSettings)
     }
 
-    @Test func opensBesideInRegularWidthAndStacksInside() {
+    @Test func openingSettingsClosesTheGuide() {
         let navigation = GafferNavigation()
-        navigation.open(.item(id: "a"), in: .home, beside: true)
-        #expect(navigation.inspector?.route == .item(id: "a"))
-        navigation.open(.item(id: "b"), in: .home, beside: true)
-        #expect(navigation.inspectorPath == [.item(id: "b")])
-        navigation.close(in: .home, inspecting: true)
-        navigation.close(in: .home, inspecting: true)
-        #expect(navigation.inspector == nil)
-    }
-
-    @Test func switchingTabsClosesTheInspectorOfAnotherTab() {
-        let navigation = GafferNavigation()
-        navigation.open(.item(id: "a"), in: .home, beside: true)
-        navigation.selectedSection = .settings
-        navigation.closeInspectorOutsideSelection()
-        #expect(navigation.inspector == nil)
+        navigation.guide = .tour
+        navigation.openSettings()
+        #expect(navigation.guide == nil)
+        #expect(navigation.isShowingSettings)
     }
 }

@@ -76,8 +76,12 @@ public final class LocationCoordinateProvider: NSObject, CoordinateProviding {
         }
     }
 
+    public var isUndetermined: Bool {
+        manager.authorizationStatus == .notDetermined
+    }
+
     public func requestAuthorization() async {
-        guard manager.authorizationStatus == .notDetermined else { return }
+        guard isUndetermined else { return }
         await withCheckedContinuation { continuation in
             authorizationWaiters.append(continuation)
             manager.requestWhenInUseAuthorization()
