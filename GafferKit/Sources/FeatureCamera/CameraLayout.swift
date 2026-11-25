@@ -1,4 +1,5 @@
 import CoreGraphics
+import GafferCapture
 import GafferDesignSystem
 import SwiftUI
 
@@ -94,8 +95,7 @@ private struct PortraitCamera: View {
     var body: some View {
         ZStack {
             Viewfinder(cornerRadius: 0)
-                .aspectRatio(9 / 16, contentMode: .fit)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .environment(\.previewFillsFrame, true)
             VStack(spacing: 0) {
                 CameraBand(isNarrow: false)
                     .padding(.spaceL)
@@ -110,8 +110,8 @@ private struct PortraitCamera: View {
                 .padding(.bottom, insets.bottom)
                 .background(Color.black.opacity(.opacitySoft))
             }
+            .padding([.leading, .trailing], insets)
         }
-        .padding([.leading, .trailing], insets)
     }
 }
 

@@ -66,6 +66,12 @@
 
         func makeUIView(context: Context) -> CameraPreviewUIView { view }
 
-        func updateUIView(_ uiView: CameraPreviewUIView, context: Context) {}
+        func updateUIView(_ uiView: CameraPreviewUIView, context: Context) {
+            let gravity: AVLayerVideoGravity =
+                context.environment.previewFillsFrame ? .resizeAspectFill : .resizeAspect
+            if uiView.previewLayer.videoGravity != gravity {
+                uiView.previewLayer.videoGravity = gravity
+            }
+        }
     }
 #endif
