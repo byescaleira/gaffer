@@ -52,6 +52,7 @@ extension CameraAuthorization {
         var rootScope: URL?
         var thermal: ThermalLevel?
         var audioSignal: Bool?
+        var audioHeardAt: TimeInterval?
         private var readingContinuations: [UUID: AsyncStream<MeterReading>.Continuation] = [:]
         private var eventContinuations: [UUID: AsyncStream<CameraEvent>.Continuation] = [:]
 

@@ -82,6 +82,13 @@ struct CaptureMappingTests {
         #expect(!MeterRules.hasSignal(decibels: []))
         #expect(!MeterRules.hasSignal(decibels: [-80, -60]))
         #expect(MeterRules.hasSignal(decibels: [-80, -20]))
+        #expect(MeterRules.hasSignal(decibels: [-55]))
+    }
+
+    @Test func aShortSilenceKeepsTheAudioSignal() {
+        #expect(!MeterRules.heldSignal(lastHeard: nil, now: 10))
+        #expect(MeterRules.heldSignal(lastHeard: 10, now: 12.9))
+        #expect(!MeterRules.heldSignal(lastHeard: 10, now: 13))
     }
 
     @Test func interruptionFollowsTheStopReason() {

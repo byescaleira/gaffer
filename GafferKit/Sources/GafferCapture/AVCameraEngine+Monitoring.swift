@@ -18,10 +18,17 @@ enum MeterRules {
     static let storageTicks = 10
     static let histogramInterval: TimeInterval = 0.1
     static let histogramStride = 16
-    static let audioSignalDecibels: Float = -50
+    static let audioSignalDecibels: Float = -60
+
+    static let audioSilenceHold: TimeInterval = 3
 
     static func hasSignal(decibels: [Float]) -> Bool {
         decibels.contains { $0 > audioSignalDecibels }
+    }
+
+    static func heldSignal(lastHeard: TimeInterval?, now: TimeInterval) -> Bool {
+        guard let lastHeard else { return false }
+        return now - lastHeard < audioSilenceHold
     }
 
     static func shutterDenominator(seconds: Double) -> Int {
@@ -189,8 +196,11 @@ enum MeterRules {
 
         func checkAudio() {
             guard let connection = movieOutput.connection(with: .audio) else { return }
-            let signal = MeterRules.hasSignal(
-                decibels: connection.audioChannels.map(\.averagePowerLevel))
+            let now = ProcessInfo.processInfo.systemUptime
+            if MeterRules.hasSignal(decibels: connection.audioChannels.map(\.averagePowerLevel)) {
+                audioHeardAt = now
+            }
+            let signal = MeterRules.heldSignal(lastHeard: audioHeardAt, now: now)
             guard signal != audioSignal else { return }
             audioSignal = signal
             yield(.audioSignal(signal))
