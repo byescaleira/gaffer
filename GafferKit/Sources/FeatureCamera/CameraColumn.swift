@@ -25,7 +25,6 @@ struct CameraColumn: View {
                 ShutterButton()
                 Spacer(minLength: .spaceS)
                 LightButton()
-                LastTakeButton()
             }
         }
     }

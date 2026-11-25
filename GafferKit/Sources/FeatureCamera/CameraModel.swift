@@ -254,6 +254,9 @@ public final class CameraModel {
         guard !phase.isUnavailable else { return }
         permissions = await engine.authorization()
         listen()
+        if let identity = engine.ssdIdentity(), identity != ssdIdentity || !ssdConnected {
+            await handle(.ssdConnected(identity: identity))
+        }
         await refreshStorage()
     }
 
