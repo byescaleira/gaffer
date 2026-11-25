@@ -60,6 +60,9 @@ extension BridgeModel {
         if !isOn, !isSSDConnected {
             return String(appLocalized: "Connect the SSD to serve it to the Mac.")
         }
+        if !isOn, folderName == nil {
+            return String(appLocalized: "Choose the SSD folder to serve it to the Mac.")
+        }
         guard isOn else {
             return String(appLocalized: "Turned on, Gaffer serves the SSD until you stop it.")
         }

@@ -105,6 +105,8 @@ final class BridgeHarness {
     var now = Date(timeIntervalSince1970: 1_800_000_000)
     var isConnected = true
     var isReachable = true
+    var folder: String? = "SSD"
+    var chosen: URL?
     let root = FileManager.default.temporaryDirectory.appending(path: "bridge-\(UUID().uuidString)")
     let server = FakeServer()
     let listener = FakeListener()
@@ -120,7 +122,12 @@ final class BridgeHarness {
         let drive = BridgeDrive(
             isConnected: { [unowned self] in self.isConnected },
             root: { [unowned self] in self.isConnected ? self.root : nil },
-            isReachable: { [unowned self] _ in self.isReachable })
+            isReachable: { [unowned self] _ in self.isReachable },
+            folderName: { [unowned self] in self.folder },
+            remember: { [unowned self] url in
+                self.chosen = url
+                self.folder = url.lastPathComponent
+            })
         var environment = BridgeEnvironment(drive: drive, deviceName: "Rafa's iPhone")
         environment.defaults = defaults
         environment.makeServer = { [server] in server }

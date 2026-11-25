@@ -28,6 +28,7 @@ public final class BridgeModel {
     public private(set) var speed: SpeedTestResult?
     public private(set) var isTestingSpeed = false
     public private(set) var runsInBackground = false
+    public private(set) var folderName: String?
 
     let environment: BridgeEnvironment
     let takeActivity: TakeActivity?
@@ -71,10 +72,16 @@ public final class BridgeModel {
 
     public var deviceName: String { environment.deviceName }
 
-    public var canTurnOn: Bool { isOn || isSSDConnected }
+    public var canTurnOn: Bool { isOn || (isSSDConnected && folderName != nil) }
+
+    public func chooseFolder(_ url: URL) {
+        environment.drive.remember(url)
+        refreshDrive()
+    }
 
     public func refreshDrive() {
         isSSDConnected = environment.drive.isConnected()
+        folderName = environment.drive.folderName()
         let current = environment.currentNetwork()
         address = current.address
         if mac == nil { network = current.network }

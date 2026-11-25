@@ -6,12 +6,14 @@ import SwiftUI
 public struct BridgeScreen: View {
     @Environment(BridgeModel.self) private var model
     @State private var isShowingHotspot = false
+    @State private var isChoosingFolder = false
 
     public init() {}
 
     public var body: some View {
         AdaptiveList {
             BridgeStatusSection()
+            BridgeFolderSection(isChoosingFolder: $isChoosingFolder)
             BridgeSwitchSection()
             BridgeNoticeSections(isShowingHotspot: $isShowingHotspot)
             if model.isOn {
@@ -28,6 +30,9 @@ public struct BridgeScreen: View {
             PairingGuide().environment(model)
         }
         .sheet(isPresented: $isShowingHotspot) { HotspotGuide() }
+        .fileImporter(isPresented: $isChoosingFolder, allowedContentTypes: [.folder]) { result in
+            if case .success(let url) = result { model.chooseFolder(url) }
+        }
     }
 
     private var pairingPresented: Binding<Bool> {
@@ -68,6 +73,23 @@ private struct BridgeStatusSection: View {
             }
             .padding(.vertical, .spaceXS)
             .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+private struct BridgeFolderSection: View {
+    @Environment(BridgeModel.self) private var model
+    @Binding var isChoosingFolder: Bool
+
+    var body: some View {
+        Section {
+            IconRow(
+                "SSD folder", symbol: "folder", color: RetroColor.denim.color,
+                value: model.folderName ?? String(appLocalized: "None"))
+            Button("Choose the SSD folder") { isChoosingFolder = true }
+                .disabled(model.isOn)
+        } footer: {
+            Text("The Mac sees only this folder and what's inside it. Choose the top of the SSD.")
         }
     }
 }

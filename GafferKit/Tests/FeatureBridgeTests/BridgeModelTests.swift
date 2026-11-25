@@ -53,6 +53,18 @@ struct BridgeModelTests {
         #expect(harness.server.root == nil)
     }
 
+    @Test func waitsForTheSSDFolderAndRemembersTheChoice() {
+        harness.folder = nil
+        model.refreshDrive()
+        #expect(!model.canTurnOn)
+        #expect(model.switchFooter == "Choose the SSD folder to serve it to the Mac.")
+        let folder = URL(fileURLWithPath: "/private/var/mobile/SSD")
+        model.chooseFolder(folder)
+        #expect(harness.chosen == folder)
+        #expect(model.folderName == "SSD")
+        #expect(model.canTurnOn)
+    }
+
     @Test func aPairedMacComesBackWithoutTheGuide() async {
         pairedMac()
         await model.turnOn()
