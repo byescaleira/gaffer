@@ -62,13 +62,7 @@ private struct ArrangedCamera: View {
     var body: some View {
         switch layout {
         case .portrait:
-            VStack(spacing: .spaceM) {
-                CameraBand(isNarrow: false)
-                ViewfinderPane()
-                CameraColumn(axis: .horizontal, showsMode: false, onSettings: onSettings)
-            }
-            .padding(.spaceL)
-            .padding(insets)
+            PortraitCamera(insets: insets, onSettings: onSettings)
         case .column:
             HStack(spacing: .spaceM) {
                 VStack(spacing: .spaceM) {
@@ -90,6 +84,34 @@ private struct ArrangedCamera: View {
             SplitCamera(
                 axis: axis, first: first, second: second, insets: insets, onSettings: onSettings)
         }
+    }
+}
+
+private struct PortraitCamera: View {
+    let insets: EdgeInsets
+    let onSettings: () -> Void
+
+    var body: some View {
+        ZStack {
+            Viewfinder(cornerRadius: 0)
+                .aspectRatio(9 / 16, contentMode: .fit)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            VStack(spacing: 0) {
+                CameraBand(isNarrow: false)
+                    .padding(.spaceL)
+                    .padding(.top, insets.top)
+                    .background(Color.black.opacity(.opacitySoft))
+                Spacer(minLength: 0)
+                VStack(spacing: .spaceM) {
+                    UnderRow()
+                    CameraColumn(axis: .horizontal, showsMode: false, onSettings: onSettings)
+                }
+                .padding(.spaceL)
+                .padding(.bottom, insets.bottom)
+                .background(Color.black.opacity(.opacitySoft))
+            }
+        }
+        .padding([.leading, .trailing], insets)
     }
 }
 

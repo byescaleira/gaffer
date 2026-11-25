@@ -54,7 +54,7 @@ struct ViewfinderPane: View {
 
     var body: some View {
         VStack(spacing: .spaceM) {
-            Viewfinder(cornerRadius: .radiusM)
+            Viewfinder(cornerRadius: 0)
             UnderRow()
         }
     }
