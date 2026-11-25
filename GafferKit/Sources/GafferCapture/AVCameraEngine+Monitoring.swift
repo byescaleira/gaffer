@@ -15,6 +15,7 @@ extension ThermalLevel {
 
 enum MeterRules {
     static let interval: Duration = .milliseconds(100)
+    static let storageTicks = 10
     static let histogramInterval: TimeInterval = 0.1
     static let histogramStride = 16
     static let audioSignalDecibels: Float = -50
@@ -118,9 +119,14 @@ enum MeterRules {
         func startMeter() {
             guard meterTask == nil else { return }
             meterTask = Task { [weak self] in
+                var tick = 0
                 while !Task.isCancelled {
                     guard let engine = self else { return }
                     engine.meterTick()
+                    tick += 1
+                    if tick.isMultiple(of: MeterRules.storageTicks) {
+                        await engine.storageChanged()
+                    }
                     try? await Task.sleep(for: MeterRules.interval)
                 }
             }

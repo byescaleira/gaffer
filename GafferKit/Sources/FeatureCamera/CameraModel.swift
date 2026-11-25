@@ -252,6 +252,7 @@ public final class CameraModel {
         ssdConnected = ssdIdentity != nil
         await configureEngine()
         guard !phase.isUnavailable else { return }
+        permissions = await engine.authorization()
         listen()
         await refreshStorage()
     }

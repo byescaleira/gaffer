@@ -136,6 +136,7 @@ extension CameraModel {
         case .ssdConnected(let identity):
             ssdIdentity = identity
             ssdConnected = true
+            permissions = await engine.authorization()
             recordOnIPhoneAccepted = false
             await refreshStorage()
             await retryPendingSidecars()

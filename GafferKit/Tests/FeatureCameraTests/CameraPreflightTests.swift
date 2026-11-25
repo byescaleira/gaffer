@@ -108,6 +108,21 @@ struct CameraPreflightTests {
         try await eventually { model.notice == .hot }
     }
 
+    @Test func anSSDAllowedAfterLaunchRecordsOnTheSSD() async throws {
+        let engine = FakeCameraEngine(
+            permissions: CameraPermissions(
+                camera: .authorized, microphone: true, externalStorage: false),
+            ssdFreeBytes: nil)
+        let harness = try CameraHarness(engine: engine)
+        try await harness.open()
+        let model = harness.model
+        #expect(model.destination == .iPhone)
+        engine.permissions.externalStorage = true
+        engine.ssdFreeBytes = 412_000_000_000
+        engine.send(.ssdConnected(identity: "fake-ssd"))
+        try await eventually { model.destination == .externalSSD }
+    }
+
     @Test func aCheckWithoutAnswerShowsCheckingAfterOneSecond() async throws {
         let harness = try CameraHarness(battery: nil)
         try await harness.open()
