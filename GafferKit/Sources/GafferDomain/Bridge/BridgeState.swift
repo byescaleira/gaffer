@@ -46,19 +46,18 @@ public enum BridgeState: Equatable, Sendable {
     case looking
     case pairing(PairingRequest)
     case serving(PairedMac)
-    case pausedForTake(PairedMac)
     case stopped(BridgeStopReason)
 
     public var isRunning: Bool {
         switch self {
-        case .looking, .pairing, .serving, .pausedForTake: true
+        case .looking, .pairing, .serving: true
         case .off, .stopped: false
         }
     }
 
     public var mac: PairedMac? {
         switch self {
-        case .serving(let mac), .pausedForTake(let mac): mac
+        case .serving(let mac): mac
         default: nil
         }
     }

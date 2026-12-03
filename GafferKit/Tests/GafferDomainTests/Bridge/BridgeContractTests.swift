@@ -39,7 +39,7 @@ struct BridgeContractTests {
     @Test func stateKnowsWhenItRunsAndWhichMac() {
         let mac = PairedMac(id: "id", name: "Studio", address: "172.20.10.2", pairedAt: .now)
         #expect(BridgeState.serving(mac).mac == mac)
-        #expect(BridgeState.pausedForTake(mac).isRunning)
+        #expect(BridgeState.serving(mac).isRunning)
         #expect(!BridgeState.stopped(.ssdRemoved).isRunning)
         #expect(BridgeState.looking.mac == nil)
     }

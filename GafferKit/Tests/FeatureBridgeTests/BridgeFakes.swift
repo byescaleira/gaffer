@@ -110,7 +110,6 @@ final class BridgeHarness {
     let root = FileManager.default.temporaryDirectory.appending(path: "bridge-\(UUID().uuidString)")
     let server = FakeServer()
     let listener = FakeListener()
-    let take = TakeActivity()
     let defaults: UserDefaults
     var halves = 0
 
@@ -143,7 +142,7 @@ final class BridgeHarness {
         }
         environment.currentNetwork = { (.hotspot, "172.20.10.1") }
         environment.activity = activity
-        return BridgeModel(environment: environment, takeActivity: take)
+        return BridgeModel(environment: environment)
     }
 
     func advance(_ seconds: TimeInterval) {

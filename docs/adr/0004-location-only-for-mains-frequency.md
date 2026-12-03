@@ -1,6 +1,6 @@
 # 0004. Location only for the mains frequency
 
-- **Estado:** Aceito
+- **Estado:** Sem efeito desde [0007](0007-the-app-is-only-the-bridge.md)
 - **Data:** 2026-11-24
 - **Mudança:** [`GAF-001`](../../spdd/prompt/GAF-001-202611240855-[Feat]-camera-cinema-capture.md)
 

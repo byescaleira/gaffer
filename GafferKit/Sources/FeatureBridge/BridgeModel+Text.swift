@@ -12,7 +12,6 @@ extension BridgeModel {
         case .looking: String(appLocalized: "Looking for your Mac")
         case .pairing: String(appLocalized: "Allow this Mac?")
         case .serving(let mac): String(appLocalized: "Serving to \(mac.name)")
-        case .pausedForTake: String(appLocalized: "Paused while recording")
         case .stopped(.ssdRemoved):
             String(appLocalized: "The SSD came off. The Mac lost the drive.")
         case .stopped(.systemEnded): String(appLocalized: "The bridge stopped. Turn it on again.")
@@ -30,8 +29,6 @@ extension BridgeModel {
             String(appLocalized: "Open Gaffer on the Mac. This iPhone shows up there by name.")
         case .serving:
             String(appLocalized: "The Mac has the SSD open in ~/GafferSSD.")
-        case .pausedForTake:
-            String(appLocalized: "The Mac waits and picks up again when the take stops.")
         }
     }
 
@@ -40,7 +37,6 @@ extension BridgeModel {
         case .off, .stopped(.user): .idle
         case .looking, .pairing: .info
         case .serving: .positive
-        case .pausedForTake: .warning
         case .stopped: .negative
         }
     }
@@ -51,7 +47,6 @@ extension BridgeModel {
         case .looking: "dot.radiowaves.left.and.right"
         case .pairing: "lock.shield"
         case .serving: "externaldrive.connected.to.line.below"
-        case .pausedForTake: "pause.circle"
         case .stopped: "exclamationmark.triangle"
         }
     }
@@ -93,7 +88,6 @@ extension BridgeModel {
         case .looking: String(appLocalized: "Looking")
         case .pairing: String(appLocalized: "Pairing")
         case .serving: String(appLocalized: "On")
-        case .pausedForTake: String(appLocalized: "Paused")
         }
     }
 

@@ -23,6 +23,7 @@ public struct BridgeDrive {
     public var isReachable: @MainActor (URL) -> Bool
     public var folderName: @MainActor () -> String?
     public var remember: @MainActor (URL) -> Void
+    public var prepare: @MainActor () async -> Void
 
     public init(
         isConnected: @escaping @MainActor () -> Bool, root: @escaping @MainActor () -> URL?,
@@ -30,13 +31,15 @@ public struct BridgeDrive {
             FileManager.default.fileExists(atPath: $0.path(percentEncoded: false))
         },
         folderName: @escaping @MainActor () -> String? = { "SSD" },
-        remember: @escaping @MainActor (URL) -> Void = { _ in }
+        remember: @escaping @MainActor (URL) -> Void = { _ in },
+        prepare: @escaping @MainActor () async -> Void = {}
     ) {
         self.isConnected = isConnected
         self.root = root
         self.isReachable = isReachable
         self.folderName = folderName
         self.remember = remember
+        self.prepare = prepare
     }
 }
 

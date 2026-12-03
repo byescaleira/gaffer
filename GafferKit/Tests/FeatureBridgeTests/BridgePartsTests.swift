@@ -62,7 +62,7 @@ struct BridgePartsTests {
         await model.turnOn()
         model.tick()
         harness.advance(1)
-        model.setRecording(true)
+        model.pushActivity(force: true)
         model.tick()
         #expect(activity.updates.count == 1)
         harness.advance(1.5)

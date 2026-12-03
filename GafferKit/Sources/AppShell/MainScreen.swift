@@ -33,7 +33,7 @@ public struct MainScreen: View {
 private struct RootScreen: View {
     var body: some View {
         #if os(iOS)
-            CameraRoot()
+            BridgeRoot()
         #elseif os(macOS)
             BridgeWindowRoot()
         #else

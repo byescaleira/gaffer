@@ -18,7 +18,6 @@ public final class BridgeModel {
     public private(set) var stopReason: BridgeStopReason?
     public internal(set) var mac: PairedMac?
     public internal(set) var pairing: PairingRequest?
-    public internal(set) var isRecording = false
     public internal(set) var meter: ShareMeter = .zero
     public private(set) var isSSDConnected = false
     public internal(set) var stranger: String?
@@ -31,7 +30,6 @@ public final class BridgeModel {
     public private(set) var folderName: String?
 
     let environment: BridgeEnvironment
-    let takeActivity: TakeActivity?
     let paired: BridgePairedStore
     var server: (any BridgeServing)?
     var listener: (any BridgeControlListening)?
@@ -47,26 +45,25 @@ public final class BridgeModel {
     var isActivityPending = false
     private var tasks: [Task<Void, Never>] = []
 
-    init(environment: BridgeEnvironment, takeActivity: TakeActivity?) {
+    init(environment: BridgeEnvironment) {
         self.environment = environment
-        self.takeActivity = takeActivity
         paired = BridgePairedStore(defaults: environment.defaults)
     }
 
-    public convenience init(drive: BridgeDrive, deviceName: String, takeActivity: TakeActivity?) {
+    public convenience init(drive: BridgeDrive, deviceName: String) {
         var environment = BridgeEnvironment(drive: drive, deviceName: deviceName)
         #if os(iOS)
             environment.keepAwake = { UIApplication.shared.isIdleTimerDisabled = $0 }
             environment.background = ContinuedBridgeSession()
             environment.activity = SystemBridgeActivityTracker()
         #endif
-        self.init(environment: environment, takeActivity: takeActivity)
+        self.init(environment: environment)
     }
 
     public var state: BridgeState {
         guard isOn else { return stopReason.map(BridgeState.stopped) ?? .off }
         if let pairing { return .pairing(pairing) }
-        if let mac { return isRecording ? .pausedForTake(mac) : .serving(mac) }
+        if let mac { return .serving(mac) }
         return .looking
     }
 
@@ -88,6 +85,7 @@ public final class BridgeModel {
     }
 
     public func watchDrive() async {
+        await environment.drive.prepare()
         while !Task.isCancelled {
             refreshDrive()
             try? await environment.sleep(.seconds(2))
@@ -181,12 +179,6 @@ public final class BridgeModel {
         }
     }
 
-    func setRecording(_ recording: Bool) {
-        isRecording = recording
-        if recording { server?.pause() } else { server?.resume() }
-        pushActivity(force: true)
-    }
-
     func tick() {
         guard isOn, let server else { return }
         meter = server.sample()
@@ -215,7 +207,6 @@ public final class BridgeModel {
         speed = nil
         meter = .zero
         macSeen = false
-        isRecording = false
         lookingSince = environment.now()
     }
 
@@ -232,15 +223,6 @@ public final class BridgeModel {
             Task { [weak self] in
                 do { try await sleep(Self.networkPatience) } catch { return }
                 self?.evaluateNetwork()
-            })
-        guard let takeActivity else { return }
-        tasks.append(
-            Task { [weak self] in
-                let changes = Observations { takeActivity.isRecording }
-                for await recording in changes {
-                    guard let self, self.isOn else { return }
-                    if recording != self.isRecording { self.setRecording(recording) }
-                }
             })
     }
 }

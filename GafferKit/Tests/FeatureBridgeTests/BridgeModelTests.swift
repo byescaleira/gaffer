@@ -153,19 +153,6 @@ struct BridgeModelTests {
         #expect(harness.server.allowed.isEmpty)
     }
 
-    @Test func pausesDuringTheTake() async {
-        pairedMac()
-        await model.turnOn()
-        hello(FakeConnection(address: "172.20.10.2"))
-        harness.take.update(isRecording: true)
-        #expect(await eventually { harness.server.isPaused })
-        #expect(model.statusTitle == "Paused while recording")
-        if case .pausedForTake = model.state {} else { Issue.record("not paused: \(model.state)") }
-        harness.take.update(isRecording: false)
-        #expect(await eventually { !harness.server.isPaused })
-        #expect(model.statusTitle == "Serving to Studio")
-    }
-
     @Test func stopsWhenTheSSDComesOff() async {
         pairedMac()
         await model.turnOn()
