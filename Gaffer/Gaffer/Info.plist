@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.byescaleira.gaffer.bridge.*</string>
+	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -31,12 +35,14 @@
 	<false/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
-	<key>NSCameraUsageDescription</key>
-	<string>Gaffer reads the light of the scene and records your video in Apple Log 2.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Gaffer uses where you are only to know the local mains frequency (50 or 60 Hz) and pick a flicker-free shutter. It is never saved with your takes.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Gaffer records sound with your takes.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_gaffer-bridge._tcp</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Gaffer finds your iPhone and your Mac on the local network to open the SSD on the Mac. Nothing goes through the internet.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>NSUbiquitousContainers</key>
 	<dict>
 		<key>iCloud.gaffer</key>

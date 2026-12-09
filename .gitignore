@@ -70,3 +70,52 @@ CLAUDE.local.md
 
 brag-output*/
 docs/app-store/media/source/raw/
+
+# byescaleira repository standard: common rules (templates/repo/gitignore/common.gitignore)
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.jks
+*.keystore
+.netrc
+id_rsa*
+id_ed25519*
+secrets/
+
+# Logs and temporary files
+*.log
+tmp/
+.tmp/
+
+# byescaleira repository standard: Node.js (admin/, bridge/, site/)
+node_modules/
+.cache/
+.eslintcache
+*.tsbuildinfo
+coverage/
+npm-debug.log*
+
+# Xcode build output
+DerivedData/
+build/
+*.xcuserstate

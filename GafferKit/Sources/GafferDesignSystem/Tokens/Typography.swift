@@ -11,4 +11,5 @@ extension Font {
     public static let titleLarge = Font.emphasis(.title, weight: .bold)
     public static let titleMedium = Font.emphasis(.title2, weight: .bold)
     public static let rowDetail = Font.footnote
+    public static let codeDisplay = Font.emphasis(fixed: 72, weight: .bold)
 }

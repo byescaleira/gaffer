@@ -5,10 +5,17 @@ import GafferData
 import Observation
 import SwiftUI
 
+#if os(macOS)
+    import FeatureBridgeMac
+#endif
+
 @main
 struct GafferApp: App {
     @State private var settings: SettingsModel
     @State private var bootstrap: GafferBootstrap
+    #if os(macOS)
+        @State private var bridge: MacBridgeModel
+    #endif
 
     init() {
         #if DEBUG && !targetEnvironment(simulator)
@@ -20,24 +27,41 @@ struct GafferApp: App {
         let settings = SettingsModel()
         _settings = State(initialValue: settings)
         _bootstrap = State(initialValue: GafferBootstrap())
+        #if os(macOS)
+            let bridge = MacBridgeModel.live()
+            bridge.start()
+            _bridge = State(initialValue: bridge)
+        #endif
     }
 
     var body: some Scene {
-        WindowGroup {
-            GafferRootView()
-                .environment(bootstrap)
-                .environment(bootstrap.update)
-                .featureFlags(bootstrap.flags)
-                .gafferSettings(settings)
-        }
         #if os(macOS)
+            Window("Gaffer", id: MacBridgeModel.windowID) {
+                root.environment(bridge)
+            }
+            .commands { MacBridgeCommands(model: bridge) }
+            MenuBarExtra {
+                MacBridgeMenu().environment(bridge)
+            } label: {
+                MacBridgeMenuLabel().environment(bridge)
+            }
             Settings {
                 GafferSettingsWindow()
                     .environment(bootstrap.update)
                     .featureFlags(bootstrap.flags)
                     .gafferSettings(settings)
             }
+        #else
+            WindowGroup { root }
         #endif
+    }
+
+    private var root: some View {
+        GafferRootView()
+            .environment(bootstrap)
+            .environment(bootstrap.update)
+            .featureFlags(bootstrap.flags)
+            .gafferSettings(settings)
     }
 }
 
@@ -141,3 +165,12 @@ private struct GafferRootView: View {
         }
     }
 }
+
+#if os(iOS)
+    import AppIntents
+    import GafferDomain
+
+    nonisolated struct GafferAppIntents: AppIntentsPackage {
+        static var includedPackages: [any AppIntentsPackage.Type] { [GafferBridgeIntents.self] }
+    }
+#endif
