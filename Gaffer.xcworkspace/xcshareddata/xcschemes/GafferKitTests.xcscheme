@@ -76,9 +76,19 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "FeatureHomeTests"
-               BuildableName = "FeatureHomeTests"
-               BlueprintName = "FeatureHomeTests"
+               BlueprintIdentifier = "GafferShareTests"
+               BuildableName = "GafferShareTests"
+               BlueprintName = "GafferShareTests"
+               ReferencedContainer = "container:GafferKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureBridgeTests"
+               BuildableName = "FeatureBridgeTests"
+               BlueprintName = "FeatureBridgeTests"
                ReferencedContainer = "container:GafferKit">
             </BuildableReference>
          </TestableReference>
@@ -89,6 +99,16 @@
                BlueprintIdentifier = "FeatureSettingsTests"
                BuildableName = "FeatureSettingsTests"
                BlueprintName = "FeatureSettingsTests"
+               ReferencedContainer = "container:GafferKit">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FeatureBridgeMacTests"
+               BuildableName = "FeatureBridgeMacTests"
+               BlueprintName = "FeatureBridgeMacTests"
                ReferencedContainer = "container:GafferKit">
             </BuildableReference>
          </TestableReference>

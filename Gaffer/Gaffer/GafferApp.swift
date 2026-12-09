@@ -1,4 +1,3 @@
-import AppIntents
 import AppShell
 import FeatureCore
 import FeatureSettings
@@ -6,10 +5,17 @@ import GafferData
 import Observation
 import SwiftUI
 
+#if os(macOS)
+    import FeatureBridgeMac
+#endif
+
 @main
 struct GafferApp: App {
     @State private var settings: SettingsModel
     @State private var bootstrap: GafferBootstrap
+    #if os(macOS)
+        @State private var bridge: MacBridgeModel
+    #endif
 
     init() {
         #if DEBUG && !targetEnvironment(simulator)
@@ -21,33 +27,47 @@ struct GafferApp: App {
         let settings = SettingsModel()
         _settings = State(initialValue: settings)
         _bootstrap = State(initialValue: GafferBootstrap())
-        NewItemIntent.open = { GafferServices.shared.pendingURL = $0 }
+        #if os(macOS)
+            let bridge = MacBridgeModel.live()
+            bridge.start()
+            _bridge = State(initialValue: bridge)
+        #endif
     }
 
     var body: some Scene {
-        WindowGroup {
-            GafferRootView()
-                .environment(bootstrap)
-                .environment(bootstrap.update)
-                .featureFlags(bootstrap.flags)
-                .gafferSettings(settings)
-        }
         #if os(macOS)
+            Window("Gaffer", id: MacBridgeModel.windowID) {
+                root.environment(bridge)
+            }
+            .commands { MacBridgeCommands(model: bridge) }
+            MenuBarExtra {
+                MacBridgeMenu().environment(bridge)
+            } label: {
+                MacBridgeMenuLabel().environment(bridge)
+            }
             Settings {
                 GafferSettingsWindow()
                     .environment(bootstrap.update)
-                    .environment(bootstrap.export)
                     .featureFlags(bootstrap.flags)
                     .gafferSettings(settings)
             }
+        #else
+            WindowGroup { root }
         #endif
+    }
+
+    private var root: some View {
+        GafferRootView()
+            .environment(bootstrap)
+            .environment(bootstrap.update)
+            .featureFlags(bootstrap.flags)
+            .gafferSettings(settings)
     }
 }
 
 @MainActor @Observable
 private final class GafferBootstrap {
     private(set) var database: GafferDatabase?
-    private(set) var export: DataExportModel?
     private(set) var error: String?
     let flags: FeatureFlags
     let update: AppUpdateModel
@@ -76,14 +96,8 @@ private final class GafferBootstrap {
             let database = try await GafferServices.shared.database(
                 cloudSync: GafferServices.launchCloudSync && !update.isRequired)
             self.database = database
-            export = DataExportModel(repositories: database.repositories)
             Task { await flags.refresh() }
             await hold.attach([])
-            #if DEBUG
-                if UserDefaults.standard.bool(forKey: "gaffer.developer.showcase") {
-                    try? await ShowcaseData.seed(database.repositories)
-                }
-            #endif
         } catch {
             self.error = error.localizedDescription
         }
@@ -116,7 +130,6 @@ private struct GafferRootView: View {
         Group {
             if update.isRequired {
                 UpdateRequiredScreen()
-                    .environment(bootstrap.export)
                     .transition(.opacity)
             } else if let window {
                 MainScreen().gafferWindow(window).environment(launch)
@@ -153,14 +166,11 @@ private struct GafferRootView: View {
     }
 }
 
-struct GafferShortcuts: AppShortcutsProvider {
-    static var appShortcuts: [AppShortcut] {
-        AppShortcut(
-            intent: NewItemIntent(),
-            phrases: [
-                "Add an item in \(.applicationName)",
-                "Create an item in \(.applicationName)",
-            ],
-            shortTitle: "New Item", systemImageName: "plus.circle")
+#if os(iOS)
+    import AppIntents
+    import GafferDomain
+
+    nonisolated struct GafferAppIntents: AppIntentsPackage {
+        static var includedPackages: [any AppIntentsPackage.Type] { [GafferBridgeIntents.self] }
     }
-}
+#endif

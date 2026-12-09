@@ -9,7 +9,10 @@ let package = Package(
         .library(name: "GafferWidgetKit", targets: ["GafferDomain", "GafferDesignSystem"]),
         .library(
             name: "GafferKit",
-            targets: ["GafferDomain", "GafferData", "FeatureCore", "FeatureSettings", "AppShell"]),
+            targets: [
+                "GafferDomain", "GafferData", "FeatureCore", "FeatureSettings", "FeatureBridgeMac",
+                "FeatureBridge", "AppShell",
+            ]),
     ],
     dependencies: [
         .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.5.0")
@@ -18,6 +21,7 @@ let package = Package(
         .target(name: "GafferDomain"),
         .target(name: "GafferData", dependencies: ["GafferDomain"]),
         .target(name: "GafferDesignSystem", resources: [.copy("Fonts")]),
+        .target(name: "GafferShare", dependencies: ["GafferDomain"]),
         .target(name: "GafferResource", resources: [.process("Assets")]),
         .target(
             name: "FeatureCore",
@@ -29,20 +33,26 @@ let package = Package(
             name: "FeatureGuides",
             dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore"]),
         .target(
-            name: "FeatureHome",
-            dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore"]),
-        .target(
             name: "FeatureSettings",
             dependencies: ["GafferDomain", "GafferDesignSystem", "GafferResource", "FeatureCore"]),
         .target(
+            name: "FeatureBridgeMac",
+            dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore"]),
+        .target(
+            name: "FeatureBridge",
+            dependencies: ["GafferDomain", "GafferDesignSystem", "FeatureCore", "GafferShare"]),
+        .target(
             name: "AppShell",
             dependencies: [
-                "GafferDomain", "GafferData", "GafferDesignSystem", "FeatureCore",
-                "FeatureGuides", "FeatureHome", "FeatureSettings",
+                "GafferDomain", "GafferData", "GafferDesignSystem", "FeatureCore", "FeatureGuides",
+                "FeatureSettings",
+                .target(name: "FeatureBridgeMac", condition: .when(platforms: [.macOS])),
+                .target(name: "FeatureBridge", condition: .when(platforms: [.iOS])),
             ]),
         .testTarget(name: "GafferDomainTests", dependencies: ["GafferDomain"]),
         .testTarget(name: "GafferDataTests", dependencies: ["GafferDomain", "GafferData"]),
         .testTarget(name: "GafferDesignSystemTests", dependencies: ["GafferDesignSystem"]),
+        .testTarget(name: "GafferShareTests", dependencies: ["GafferDomain", "GafferShare"]),
         .testTarget(name: "GafferResourceTests", dependencies: ["GafferResource"]),
         .testTarget(
             name: "FeatureCoreTests",
@@ -54,11 +64,14 @@ let package = Package(
             name: "FeatureGuidesTests",
             dependencies: ["GafferDomain", "GafferData", "FeatureCore", "FeatureGuides"]),
         .testTarget(
-            name: "FeatureHomeTests",
-            dependencies: ["GafferDomain", "GafferData", "FeatureCore", "FeatureHome"]),
-        .testTarget(
             name: "FeatureSettingsTests",
             dependencies: ["GafferDomain", "GafferData", "FeatureCore", "FeatureSettings"]),
+        .testTarget(
+            name: "FeatureBridgeMacTests",
+            dependencies: ["GafferDomain", "FeatureCore", "FeatureBridgeMac"]),
+        .testTarget(
+            name: "FeatureBridgeTests",
+            dependencies: ["GafferDomain", "GafferShare", "FeatureCore", "FeatureBridge"]),
         .testTarget(
             name: "AppShellTests",
             dependencies: ["GafferDomain", "GafferData", "FeatureCore", "AppShell"]),

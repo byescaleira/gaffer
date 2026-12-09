@@ -15,5 +15,4 @@ xcrun simctl status_bar "$device" override --time 9:41 --dataNetwork wifi --wifi
 xcrun simctl ui "$device" appearance "${GAFFER_APPEARANCE:-light}"
 xcrun simctl terminate "$device" "$bundle" 2>/dev/null || true
 xcrun simctl launch "$device" "$bundle" \
-  -gaffer.developer.showcase YES \
   -AppleLanguages "(${GAFFER_LANGUAGE:-en})" -AppleLocale "${GAFFER_LOCALE:-en_US}" "$@"

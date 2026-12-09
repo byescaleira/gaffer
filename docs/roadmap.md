@@ -14,10 +14,10 @@ O que o Gaffer vai ganhar, por fase. Cada fase diz o que entrega, a tecnologia e
 | Fase | Entrega | Tecnologia | Tamanho | Mudança | Estado |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Base: estrutura por feature, design system, Ajustes (Aparência, Idioma, Guias, Sobre), guias com Lottie, flags, deep links, dez idiomas, lint, scripts, CI, site, ponte e admin | Template `byescaleira-workspace` | S | nenhuma | pronta |
-| 1 | Primeira feature real, no lugar do exemplo `Item` | _a definir_ | _S/M/L_ | _`GAF-001`_ | _a definir_ |
-| _N_ | _..._ | _..._ | _S/M/L_ | _..._ | _..._ |
+| 1 | Ponte com o Mac: o iPhone serve o SSD externo ao Mac por NFSv3 (pareamento com o primeiro Mac, Hotspot pessoal ou Wi-Fi, Live Activity com Parar); o app do Mac monta em `~/GafferSSD` e prepara o projeto do Resolve com cache, galeria, proxies e renders no SSD, para o Claude Code editar pelo MCP sem ocupar o disco do Mac | Servidor NFSv3 + MOUNT (portado do Postal, PST-046), `BGContinuedProcessingTask`, ActivityKit, app do Mac (`mount_nfs`, fora da Mac App Store a confirmar) | M | `GAF-002` | em andamento |
+| 2 | Loja: compra, onboarding, ajuda contextual, site e envio | StoreKit, guias, `app-store-release.md` | M | `GAF-003` | a desenhar |
 
-A fase 1 é definida com o usuário: análise em `spdd/analysis/` (com a crítica antes de desenhar telas), REASONS Canvas em `spdd/prompt/` aprovado antes do código, geração operação por operação e o fechamento em `spdd/README.md` depois do merge.
+Em 2026-12-03 o Gaffer passou a ser só a ponte ([ADR 0007](adr/0007-the-app-is-only-the-bridge.md)): a gravação é no Osmo Pocket 3 em D-Log M, e as fases de câmera (captura, o Gaffer, look, foto RAW, formatos de rede e guia do Pocket 3) saíram. A fase 1 (`GAF-001`) foi feita e removida; o código fica na tag `camera-last`.
 
 ## Depois da 1.0
 

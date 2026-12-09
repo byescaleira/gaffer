@@ -14,7 +14,6 @@
   "catalogs": [
     "Gaffer/Gaffer/Localizable.xcstrings",
     "Gaffer/Gaffer/InfoPlist.xcstrings",
-    "Gaffer/Gaffer/AppShortcuts.xcstrings",
     "Gaffer/GafferWidgets/Localizable.xcstrings"
   ],
   "swiftlintConfig": ".swiftlint.yml",
