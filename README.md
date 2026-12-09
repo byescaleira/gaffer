@@ -16,7 +16,7 @@ Your Mac mounts the SSD over the network, so you edit straight from it and keep 
 </p>
 
 <p align="center">
-<a href="#features">Features</a> · <a href="#getting-started">Getting started</a> · <a href="#documentation">Documentation</a> · <a href="#license">License</a>
+<a href="#-features">Features</a> · <a href="#-getting-started">Getting started</a> · <a href="#-documentation">Documentation</a> · <a href="#-license">License</a>
 </p>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> Status
