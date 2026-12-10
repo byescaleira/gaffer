@@ -1,28 +1,28 @@
 # 0007. The app is only the bridge
 
-- **Estado:** Aceito
-- **Data:** 2026-12-03
-- **Mudança:** [`GAF-002`](../../spdd/prompt/GAF-002-202611241725-[Feat]-bridge-mac-bridge.md)
+- **Status:** Accepted
+- **Date:** 2026-12-03
+- **Change:** [`GAF-002`](../../spdd/prompt/GAF-002-202611241725-[Feat]-bridge-mac-bridge.md)
 
-## Contexto
+## Context
 
-O Gaffer nasceu como câmera de cinema no iPhone (GAF-001) com a ponte do SSD para o Mac como fase 2 (GAF-002). Na viagem, o Rafael grava só com o Osmo Pocket 3 em D-Log M. A câmera do iPhone deixou de ser usada; a ponte que serve o SSD ao Mac para editar continua sendo o que importa. Decisão do Rafael em 2026-12-03: "Só a ponte", removendo o código da câmera com uma tag para recuperar.
+Gaffer was born as a cinema camera on the iPhone (GAF-001) with the SSD bridge to the Mac as phase 2 (GAF-002). On the trip, Rafael records only with the Osmo Pocket 3 in D-Log M. The iPhone camera stopped being used; the bridge that serves the SSD to the Mac for editing is still what matters. Rafael's decision on 2026-12-03: "Only the bridge", removing the camera code with a tag to recover it.
 
-## Decisão
+## Decision
 
-- O Gaffer é só a ponte: no iPhone, a raiz é a tela da ponte com os Ajustes; no Mac, o lado Mac da ponte; no visionOS, os Ajustes.
-- Saem os targets `GafferCapture` e `FeatureCamera`, seus testes, a raiz da câmera, a localização para a rede elétrica e as permissões de câmera, microfone e localização.
-- A ponte detecta o SSD sozinha, por `AVExternalStorageDeviceDiscoverySession`, sem depender do motor da câmera.
-- O código da câmera fica recuperável pela tag local `camera-last` (commit `f46b917`).
+- Gaffer is only the bridge: on iPhone, the root is the bridge screen with Settings; on Mac, the Mac side of the bridge; on visionOS, Settings.
+- Out go the `GafferCapture` and `FeatureCamera` targets, their tests, the camera root, location for the power grid and the camera, microphone and location permissions.
+- The bridge detects the SSD on its own, through `AVExternalStorageDeviceDiscoverySession`, without depending on the camera engine.
+- The camera code stays recoverable through the local tag `camera-last` (commit `f46b917`).
 
-## Consequências
+## Consequences
 
-- O app pede menos permissões e tem menos código para manter.
-- A ponte deixa de pausar durante um take, porque não há mais take no iPhone.
-- Substitui o [ADR 0002](0002-camera-is-the-root-on-iphone.md); os ADRs [0003](0003-take-sidecar-json.md) e [0004](0004-location-only-for-mains-frequency.md) ficam sem efeito.
-- As fases de câmera do roadmap (1 e 3 a 7) saem; `GAF-001` fica como histórico.
+- The app asks for fewer permissions and has less code to maintain.
+- The bridge stops pausing during a take, because there is no take on the iPhone anymore.
+- It supersedes [ADR 0002](0002-camera-is-the-root-on-iphone.md); ADRs [0003](0003-take-sidecar-json.md) and [0004](0004-location-only-for-mains-frequency.md) become void.
+- The camera phases of the roadmap (1 and 3 to 7) go out; `GAF-001` stays as history.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Manter a câmera escondida:** código e permissões sem uso, que a revisão da loja questionaria.
-- **Mover a câmera para outro repositório:** ninguém vai usá-la agora; a tag basta para recuperar.
+- **Keep the camera hidden:** unused code and permissions, which the store review would question.
+- **Move the camera to another repository:** nobody will use it now; the tag is enough to recover it.

@@ -1,32 +1,32 @@
 # Gaffer Web bridge
 
-Serviço mínimo que guarda, por até 24 horas, o resumo **cifrado** que o app envia para o Gaffer na Web (`docs/web.md`). Ele não consegue ler o conteúdo: só guarda o pacote, confere o dono (hash do `ownerToken`) e entrega ao navegador.
+A minimal service that keeps, for up to 24 hours, the **encrypted** summary the app sends to Gaffer on the Web (`docs/web.md`). It cannot read the content: it only stores the packet, checks the owner (hash of the `ownerToken`) and delivers it to the browser.
 
-- Código: `server.mjs` (Node 22, sem dependências). Testes: `node --test server.test.mjs`.
-- Produção: VPS em `/opt/gaffer-bridge`, `docker compose up -d --build`, ouvindo só em `127.0.0.1:3110`, publicado pelo Caddy em `https://gaffer.byescaleira.com/bridge/` (bloco do site, `handle /bridge/*`). O `Cache-Control` do site é condicional (`?Cache-Control`) para não sobrescrever o `no-store` da ponte.
-- Atualizar: copiar `server.mjs`, `Dockerfile` e `compose.yaml` para `/opt/gaffer-bridge` e rodar `docker compose up -d --build`. As sessões ficam em memória: reiniciar apaga as sessões, e o app reenvia no próximo ciclo.
+- Code: `server.mjs` (Node 22, no dependencies). Tests: `node --test server.test.mjs`.
+- Production: VPS at `/opt/gaffer-bridge`, `docker compose up -d --build`, listening only on `127.0.0.1:3110`, published by Caddy at `https://gaffer.byescaleira.com/bridge/` (site block, `handle /bridge/*`). The site's `Cache-Control` is conditional (`?Cache-Control`) so it does not overwrite the bridge's `no-store`.
+- Update: copy `server.mjs`, `Dockerfile` and `compose.yaml` to `/opt/gaffer-bridge` and run `docker compose up -d --build`. Sessions are kept in memory: restarting erases the sessions, and the app resends on the next cycle.
 
-## Ajustes sem reiniciar
+## Adjustments without a restart
 
-| Campo | Padrão | Faz |
+| Field | Default | Does |
 | --- | --- | --- |
-| `enabled` | `true` | `false` pausa: `PUT`, `GET` e `DELETE` respondem `503 {"error":"paused"}` com `Retry-After: 60`; `/bridge/health` continua `200` com `"paused": true`. |
-| `maxSnapshots` | `5000` | Acima disso, sessões novas recebem `503 {"error":"full"}`. |
-| `readPerMinute` | `120` | `GET` por IP por minuto. |
-| `writePerMinute` | `60` | `PUT` e `DELETE` por IP por minuto. |
-| `maxBody` | `1048576` | Bytes por pacote (`413` acima). |
-| `ttlHours` | `24` | Validade (até 24), aplicada também às sessões já guardadas. |
+| `enabled` | `true` | `false` pauses: `PUT`, `GET` and `DELETE` answer `503 {"error":"paused"}` with `Retry-After: 60`; `/bridge/health` stays `200` with `"paused": true`. |
+| `maxSnapshots` | `5000` | Above this, new sessions get `503 {"error":"full"}`. |
+| `readPerMinute` | `120` | `GET` per IP per minute. |
+| `writePerMinute` | `60` | `PUT` and `DELETE` per IP per minute. |
+| `maxBody` | `1048576` | Bytes per packet (`413` above). |
+| `ttlHours` | `24` | Validity (up to 24), also applied to sessions already stored. |
 
-A configuração fica em `/data/config.json` (volume `data`) e volta depois de reiniciar.
+The configuration lives in `/data/config.json` (volume `data`) and comes back after a restart.
 
-## Porta de controle
+## Control port
 
-- `0.0.0.0:3111` **dentro** do container, só na rede Docker `gaffer-control` (alias `gaffer-bridge`); não é publicada no host nem no Caddy.
-- Sobe só com `BRIDGE_ADMIN_TOKEN` (32+ caracteres) no `/opt/gaffer-bridge/.env` (chmod 600). Toda chamada usa `Authorization: Bearer <token>`.
-- `GET /internal/stats`: sessões guardadas, bytes aproximados, contadores por minuto da última hora (`reads`, `writes`, `deletes`, `notFound`, `rateLimited`, `unavailable`), totais, memória, tempo no ar e configuração.
-- `GET /internal/config` e `PUT /internal/config` (JSON parcial; `400 {"error":"invalid_value","field":…}` se algo estiver fora do limite).
+- `0.0.0.0:3111` **inside** the container, only on the Docker network `gaffer-control` (alias `gaffer-bridge`); it is not published on the host or in Caddy.
+- Starts only with `BRIDGE_ADMIN_TOKEN` (32+ characters) in `/opt/gaffer-bridge/.env` (chmod 600). Every call uses `Authorization: Bearer <token>`.
+- `GET /internal/stats`: stored sessions, approximate bytes, per-minute counters for the last hour (`reads`, `writes`, `deletes`, `notFound`, `rateLimited`, `unavailable`), totals, memory, uptime and configuration.
+- `GET /internal/config` and `PUT /internal/config` (partial JSON; `400 {"error":"invalid_value","field":…}` if something is outside the limit).
 
-Ver de dentro da VPS:
+See from inside the VPS:
 
 ```bash
 cd /opt/gaffer-bridge && set -a && . ./.env && set +a
