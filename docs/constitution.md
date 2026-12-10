@@ -4,7 +4,7 @@ The non-negotiable rules of the repository. They hold for every change, by anyon
 
 ## Rules
 
-1. **Language.** Answer in pt-BR, including progress notes. Code, text keys and commits in English.
+1. **Language.** Answer in pt-BR, including progress notes. Documents, code, text keys and commits in English.
 2. **Process.** A behavior change goes through SPDD: analysis and REASONS Canvas in `spdd/`, the user's ok on the canvas before code, canvas corrected before code when reality diverges, `spdd-sync` after refactoring. For an existing screen, **an honest critique before redesigning**, in the analysis. "In stages" = stop and wait for the ok between stages.
 3. **Architecture.** Thin app + `GafferKit` package with one target per feature; features do not import each other (navigation by `Route`); `@MainActor @Observable` models injected by `@Environment(Tipo.self)`, `@Bindable var model = model` inside `body`; logic, calculation, formatting and actions only in the model; short views, one subview per section.
 4. **Code.** Zero comments; zero warnings; Swift Testing for all new logic; `GafferDesignSystem` tokens instead of loose numbers.
