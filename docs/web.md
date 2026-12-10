@@ -1,58 +1,58 @@
-# Site e Gaffer na Web
+# Site and Gaffer on the Web
 
-O site público de `gaffer.byescaleira.com` (landing, privacidade, termos, suporte) e o Gaffer na Web em `/app`: uma versão **somente leitura** do app num computador, pareada com o iPhone por QR code. O iPhone monta um resumo, cifra para aquele navegador e envia por uma ponte mínima na VPS que guarda um pacote que não consegue abrir. Receita completa na skill `byescaleira-sdd` (`launch-site-and-support.md` e `web-companion.md`); o painel que pausa a ponte e grava as flags está em `docs/admin.md`.
+The public site at `gaffer.byescaleira.com` (landing, privacy, terms, support) and Gaffer on the Web at `/app`: a **read-only** version of the app on a computer, paired with the iPhone by QR code. The iPhone builds a summary, encrypts it for that browser and sends it through a minimal bridge on the VPS that stores a packet it cannot open. Full recipe in the `byescaleira-sdd` skill (`launch-site-and-support.md` and `web-companion.md`); the panel that pauses the bridge and writes the flags is in `docs/admin.md`.
 
-## Onde está cada peça
+## Where each piece lives
 
-| Caminho | O que é |
+| Path | What it is |
 | --- | --- |
-| `site/index.html`, `site/style.css`, `site/app.js` | Landing de venda com o design system do app em CSS (tokens, paleta clara e escura, aparelhos em CSS, Lottie recolorida pelo nome da camada, entrada e ciclo por marcadores, pôster com `prefers-reduced-motion`) |
-| `site/i18n.js`, `site/i18n/<idioma>.json` | `?locale=` primeiro, depois o navegador, depois inglês; um JSON por idioma com as chaves do HTML |
-| `site/privacy.html`, `site/terms.html`, `site/support.html` | Páginas legais e suporte, traduzidas, com a linha "a versão em inglês prevalece" fora do inglês |
-| `site/link.html`, `site/.well-known/apple-app-site-association` | Link universal `/link` e a página para quem não tem o app |
-| `site/llms.txt` | Resumo do app em Markdown para agentes e buscadores com IA, com os links das páginas principais |
-| `site/app.html`, `site/web*.js`, `site/web.css` | O Gaffer na Web: QR, cifra v2, painel de desktop |
-| `site/animations/*.json` | As mesmas animações de `scripts/animations/` |
-| `bridge/` | Ponte em Node 22 sem dependências (`bridge/README.md`) |
-| `scripts/site-server.mjs` | Site e ponte no mesmo processo em `127.0.0.1:4173` (preview `site` no `.claude/launch.json`) |
-| `scripts/site-i18n.py` | `extract` gera o `en.json` a partir do HTML; `check` confere os 10 idiomas |
-| `scripts/web-vector.mjs` | Gera `docs/web-test-vector-v2.json` com chaves fixas |
+| `site/index.html`, `site/style.css`, `site/app.js` | Sales landing with the app's design system in CSS (tokens, light and dark palette, devices in CSS, Lottie recolored by layer name, intro and cycle by markers, poster with `prefers-reduced-motion`) |
+| `site/i18n.js`, `site/i18n/<idioma>.json` | `?locale=` first, then the browser, then English; one JSON per language with the HTML keys |
+| `site/privacy.html`, `site/terms.html`, `site/support.html` | Legal and support pages, translated, with the line "the English version prevails" outside English |
+| `site/link.html`, `site/.well-known/apple-app-site-association` | Universal link `/link` and the page for people who do not have the app |
+| `site/llms.txt` | Summary of the app in Markdown for agents and AI search engines, with the links to the main pages |
+| `site/app.html`, `site/web*.js`, `site/web.css` | Gaffer on the Web: QR, cipher v2, desktop panel |
+| `site/animations/*.json` | The same animations as `scripts/animations/` |
+| `bridge/` | Node 22 bridge with no dependencies (`bridge/README.md`) |
+| `scripts/site-server.mjs` | Site and bridge in the same process at `127.0.0.1:4173` (`site` preview in `.claude/launch.json`) |
+| `scripts/site-i18n.py` | `extract` generates `en.json` from the HTML; `check` verifies the 10 languages |
+| `scripts/web-vector.mjs` | Generates `docs/web-test-vector-v2.json` with fixed keys |
 
-## O que trocar antes de publicar
+## What to change before publishing
 
-O template sai com textos genéricos e verdadeiros para o esqueleto (Início, Ajustes, itens, iCloud, sem conta). Antes de publicar, a landing tem de vender **este** app:
+The template ships with generic texts that are true for the skeleton (Home, Settings, items, iCloud, no account). Before publishing, the landing has to sell **this** app:
 
-1. **Herói:** título de benefício (`home.hero.title`), linha de apoio (`home.hero.lead`) e a nota de preço (`home.hero.footnote`).
-2. **Mockups:** iPhone, Mac, iPad e navegador reproduzem telas reais do app com os textos do catálogo (`mock.*`). Troque quando as telas mudarem.
-3. **Faixa de números** (`home.values.*`), **explorador em abas** (`home.tabs.*` e um painel por recurso com a animação certa), **comparação** (`home.versus.*`, com as alternativas reais), **dicas** dos guias do app (`home.tips.*`), **Grátis × Pro** igual ao paywall (`home.pricing.*`), **perguntas frequentes** (`home.faq.*`) e **chamada final** (`home.closing.*`).
-4. **Remova o que o app não tem:** sem assinatura, tire o bloco Pro do herói, da precificação, dos termos e do suporte; sem o Gaffer na Web, tire o link do topo, a seção `#web`, o item da política e a página `/app`. Nunca anuncie plataforma, recurso ou depoimento que não existe.
-5. **Privacidade:** cada saída de rede do app ganha um item em `privacy.network.*` antes de ir para a loja.
-6. **App Store:** os botões apontam para `https://apps.apple.com/app/id<AppStoreID>`; o mesmo id vai em `GafferAppStoreID` no `Info.plist`.
-7. **Ícones:** `site/assets/icon.png`, `icon-dark.png` e `favicon.png` vêm do ícone do template; depois de `scripts/icons.sh`, copie as PNGs de `GafferKit/Sources/GafferResource/Assets/Media.xcassets/AppIcon/GafferIcon.imageset/` e gere o favicon com `sips -Z 64`.
-8. **`site/llms.txt`:** o mesmo resumo da landing em Markdown simples (o que o app faz, plataformas, preço, privacidade e links), em inglês. Muda junto com o herói, a precificação e a política; nunca anuncie ali o que o app não tem.
+1. **Hero:** benefit title (`home.hero.title`), supporting line (`home.hero.lead`) and the price note (`home.hero.footnote`).
+2. **Mockups:** iPhone, Mac, iPad and browser reproduce real app screens with the catalog texts (`mock.*`). Change them when the screens change.
+3. **Number strip** (`home.values.*`), **tabbed explorer** (`home.tabs.*` and one panel per feature with the right animation), **comparison** (`home.versus.*`, with the real alternatives), **tips** from the app's guides (`home.tips.*`), **Free × Pro** equal to the paywall (`home.pricing.*`), **frequently asked questions** (`home.faq.*`) and **closing call** (`home.closing.*`).
+4. **Remove what the app does not have:** with no subscription, take out the Pro block from the hero, pricing, terms and support; without Gaffer on the Web, take out the link at the top, the `#web` section, the policy item and the `/app` page. Never advertise a platform, feature or testimonial that does not exist.
+5. **Privacy:** each network exit of the app gets an item in `privacy.network.*` before going to the store.
+6. **App Store:** the buttons point to `https://apps.apple.com/app/id<AppStoreID>`; the same id goes in `GafferAppStoreID` in `Info.plist`.
+7. **Icons:** `site/assets/icon.png`, `icon-dark.png` and `favicon.png` come from the template icon; after `scripts/icons.sh`, copy the PNGs from `GafferKit/Sources/GafferResource/Assets/Media.xcassets/AppIcon/GafferIcon.imageset/` and generate the favicon with `sips -Z 64`.
+8. **`site/llms.txt`:** the same summary as the landing in plain Markdown (what the app does, platforms, price, privacy and links), in English. It changes together with the hero, pricing and policy; never advertise there what the app does not have.
 
-Texto novo no site exige as 10 traduções no mesmo commit: edite o HTML em inglês, rode `python3 scripts/site-i18n.py extract`, traduza os outros nove JSON e confira com `python3 scripts/site-i18n.py check`.
+New text on the site requires the 10 translations in the same commit: edit the English HTML, run `python3 scripts/site-i18n.py extract`, translate the other nine JSON files and check with `python3 scripts/site-i18n.py check`.
 
-## Como a pessoa usa a web
+## How the person uses the web
 
-1. No computador, `/app` mostra um QR code e "Aguardando o iPhone…".
-2. O iPhone lê o QR pela Câmera (link universal `https://gaffer.byescaleira.com/link?s=…&k=…`) ou em Ajustes › Gaffer na Web › Ler QR code. O app pergunta se pode mostrar os dados neste computador.
-3. Em até 2 segundos a página troca o QR pelo painel. Nada é digitado.
-4. Enquanto a sessão vale (24 horas), o app reenvia quando os dados mudam e a página busca a versão nova a cada 30 segundos.
-5. "Desconectar" no app apaga o pacote na ponte; "Sair" na página apaga a chave do navegador e volta ao QR.
+1. On the computer, `/app` shows a QR code and "Waiting for your iPhone…".
+2. The iPhone reads the QR through the Camera (universal link `https://gaffer.byescaleira.com/link?s=…&k=…`) or in Settings › Gaffer on the Web › Scan QR Code. The app asks whether it may show the data on this computer.
+3. Within 2 seconds the page swaps the QR for the panel. Nothing is typed.
+4. While the session is valid (24 hours), the app resends when the data changes and the page fetches the new version every 30 seconds.
+5. "Disconnect" in the app deletes the packet on the bridge; "Sign out" on the page deletes the browser key and goes back to the QR.
 
-## Criptografia (versão 2)
+## Encryption (version 2)
 
-- **Página:** par ECDH P-256 do Web Crypto, privada não exportável no IndexedDB (`gaffer-web`), ID de sessão de 16 bytes (base64url). O QR leva `https://gaffer.byescaleira.com/link?s=<sessão>&k=<chave pública bruta>`.
-- **App:** par ECDH P-256 efêmero por sessão; segredo = coordenada x.
-- **Chave:** `HKDF-SHA256(segredo, sal = bytes da sessão, info = "gaffer-web:v2", 32 bytes)`.
-- **Cifra:** AES-256-GCM, nonce de 12 bytes a cada envio, AAD = UTF-8 do ID da sessão; pacote `{"v":2,"appKey","nonce","ciphertext"}` em base64.
-- **Dono:** `ownerToken` de 32 bytes por sessão; a ponte guarda só o SHA-256.
-- **Vetor compartilhado:** `docs/web-test-vector-v2.json`, gerado por `node scripts/web-vector.mjs` (o `bin/new-app` já roda). Lido por `site/web-crypto.test.mjs` e pelo teste Swift do alvo `GafferWeb`. Mudou a cifra: suba o `v` e o `info`, gere o vetor de novo.
+- **Page:** Web Crypto ECDH P-256 pair, non-exportable private key in IndexedDB (`gaffer-web`), 16-byte session ID (base64url). The QR carries `https://gaffer.byescaleira.com/link?s=<sessão>&k=<chave pública bruta>`.
+- **App:** ephemeral ECDH P-256 pair per session; secret = x coordinate.
+- **Key:** `HKDF-SHA256(segredo, sal = bytes da sessão, info = "gaffer-web:v2", 32 bytes)`.
+- **Cipher:** AES-256-GCM, 12-byte nonce on each send, AAD = UTF-8 of the session ID; packet `{"v":2,"appKey","nonce","ciphertext"}` in base64.
+- **Owner:** 32-byte `ownerToken` per session; the bridge keeps only the SHA-256.
+- **Shared vector:** `docs/web-test-vector-v2.json`, generated by `node scripts/web-vector.mjs` (`bin/new-app` already runs it). Read by `site/web-crypto.test.mjs` and by the Swift test of the `GafferWeb` target. If the cipher changes: raise the `v` and the `info`, generate the vector again.
 
-## Contrato do resumo
+## Summary contract
 
-O app cifra um JSON com chaves ordenadas. `v` do resumo é `1` e só ganha campos novos. Tudo, menos `v`, é opcional: a página esconde o que faltar. **A web nunca recalcula nada:** os números e os textos prontos (`title`, `label`, `detail`) vêm do app, já traduzidos no `locale` do resumo; o resto da página segue o `?locale=` dela.
+The app encrypts a JSON with ordered keys. The summary's `v` is `1` and only gains new fields. Everything except `v` is optional: the page hides what is missing. **The web never recalculates anything:** the numbers and the ready-made texts (`title`, `label`, `detail`) come from the app, already translated in the summary's `locale`; the rest of the page follows its own `?locale=`.
 
 ```json
 {
@@ -73,40 +73,40 @@ O app cifra um JSON com chaves ordenadas. `v` do resumo é `1` e só ganha campo
 }
 ```
 
-- `format`: `number`, `percent` (0–1), `currency` (na moeda de `currency`) ou texto quando o valor é string.
-- `tone`: `positive`, `warning`, `negative` ou `neutral` (item `neutral` aparece riscado, como cancelado); cores pelos nomes da paleta (`olive`, `rust`, `mustard`, `teal`, `denim`, `plum`, `brown`, `orange`).
-- `metrics`: até 4 KPIs no topo; `ratio` desenha a barra e `elapsed` a marca do período.
-- `groups`: barras de `value` sobre `target` e a barra de participação empilhada; sem `groups`, a aba some.
-- `items`: a tabela com busca (título, grupo, tags), filtro por `status.label` e por grupo, ordenação por data ou `value`; até 300, os mais recentes.
-- Seção sem dado fica de fora, nunca vazia nem zerada. Escalas iguais às do app.
-- Ao especializar o app, renomeie `items`, `groups` e os textos da navegação (`navItems`, `navGroups` em `site/web-strings.js`) para o domínio, e mantenha o vetor e os testes dos dois lados em dia.
+- `format`: `number`, `percent` (0–1), `currency` (in the currency of `currency`) or text when the value is a string.
+- `tone`: `positive`, `warning`, `negative` or `neutral` (a `neutral` item appears struck through, like canceled); colors by the palette names (`olive`, `rust`, `mustard`, `teal`, `denim`, `plum`, `brown`, `orange`).
+- `metrics`: up to 4 KPIs at the top; `ratio` draws the bar and `elapsed` the period mark.
+- `groups`: bars of `value` over `target` and the stacked share bar; without `groups`, the tab disappears.
+- `items`: the table with search (title, group, tags), filter by `status.label` and by group, sorting by date or `value`; up to 300, the most recent.
+- A section with no data is left out, never empty or zeroed. Scales equal to the app's.
+- When specializing the app, rename `items`, `groups` and the navigation texts (`navItems`, `navGroups` in `site/web-strings.js`) to the domain, and keep the vector and the tests on both sides up to date.
 
-## A ponte
+## The bridge
 
-`bridge/server.mjs` em `127.0.0.1:3110`, publicado pelo Caddy em `https://gaffer.byescaleira.com/bridge/` (`handle /bridge/*`). Tudo em memória, dono por hash, 24 h, limites por IP, CORS só para o site, pausa `503 {"error":"paused"}`, porta de controle interna `3111` só na rede Docker `gaffer-control` com `BRIDGE_ADMIN_TOKEN`. Detalhes e runbook em `bridge/README.md`.
+`bridge/server.mjs` on `127.0.0.1:3110`, published by Caddy at `https://gaffer.byescaleira.com/bridge/` (`handle /bridge/*`). Everything in memory, owner by hash, 24 h, per-IP limits, CORS only for the site, pause `503 {"error":"paused"}`, internal control port `3111` only on the Docker network `gaffer-control` with `BRIDGE_ADMIN_TOKEN`. Details and runbook in `bridge/README.md`.
 
-## No app (a fazer quando o recurso entrar)
+## In the app (to do when the feature comes in)
 
-- Alvo de serviço `GafferWeb` (link, cifra, pacote, resumo, cliente da ponte, sessões no Keychain) e tela em `FeatureSettings/Web`, só no iPhone e no iPad.
-- Flag remota `web` (`FeatureFlag.web`, padrão ligado) e as chaves `GafferWebBridgeURL` e `GafferWebsiteURL` no `Info.plist`.
-- Entitlement `com.apple.developer.associated-domains` com `applinks:gaffer.byescaleira.com`.
-- Teste Swift do vetor (`GafferKit/Tests/GafferWebTests/WebVector.swift`) lendo `docs/web-test-vector-v2.json`.
+- Service target `GafferWeb` (link, cipher, packet, summary, bridge client, sessions in the Keychain) and a screen in `FeatureSettings/Web`, only on iPhone and iPad.
+- Remote flag `web` (`FeatureFlag.web`, default on) and the `GafferWebBridgeURL` and `GafferWebsiteURL` keys in `Info.plist`.
+- Entitlement `com.apple.developer.associated-domains` with `applinks:gaffer.byescaleira.com`.
+- Swift test of the vector (`GafferKit/Tests/GafferWebTests/WebVector.swift`) reading `docs/web-test-vector-v2.json`.
 
-## Desenvolvimento local e verificação
+## Local development and verification
 
-- `node scripts/site-server.mjs` (ou o preview `site`) serve o site e a ponte em `http://127.0.0.1:4173`; `/`, `/app`, `/link`, `/privacy` e `/bridge/health` respondem como em produção.
-- `node --test bridge/server.test.mjs site/web-crypto.test.mjs` e `python3 scripts/site-i18n.py check` antes de cada commit que mexe no site ou na ponte.
-- Ponta a ponta só no iPhone físico: QR pela Câmera e pelo app, reenvio ao mudar um dado, sessão expirada, "Desconectar", dois navegadores e ponte pausada.
+- `node scripts/site-server.mjs` (or the `site` preview) serves the site and the bridge at `http://127.0.0.1:4173`; `/`, `/app`, `/link`, `/privacy` and `/bridge/health` respond as in production.
+- `node --test bridge/server.test.mjs site/web-crypto.test.mjs` and `python3 scripts/site-i18n.py check` before each commit that touches the site or the bridge.
+- End to end only on the physical iPhone: QR through the Camera and through the app, resend when data changes, expired session, "Disconnect", two browsers and a paused bridge.
 
-## Publicar
+## Publish
 
 ```sh
 rsync -av --exclude '*.test.mjs' --exclude _upload site/ root@<vps>:/opt/gaffer-site/public/
 curl -sI https://gaffer.byescaleira.com/.well-known/apple-app-site-association
 ```
 
-A `apple-app-site-association` responde `200`, sem redirecionamento, enquanto houver versão com `applinks:` na loja.
+The `apple-app-site-association` answers `200`, with no redirect, as long as there is a store version with `applinks:`.
 
-## Privacidade
+## Privacy
 
-Com o recurso ligado, um resumo sai do aparelho cifrado de ponta a ponta para o navegador cujo QR o iPhone leu, fica até 24 horas na ponte e só abre naquele navegador. O rótulo da App Store continua "Dados não coletados".
+With the feature on, a summary leaves the device end-to-end encrypted for the browser whose QR the iPhone read, stays up to 24 hours on the bridge and only opens in that browser. The App Store label stays "Data Not Collected".

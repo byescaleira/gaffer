@@ -1,29 +1,29 @@
 # 0005. The iPhone serves the SSD to the Mac
 
-- **Estado:** Aceito (canvas do GAF-002, "Pode gerar", 24/11)
-- **Data:** 2026-11-24
-- **Mudança:** [`GAF-002`](../../spdd/prompt/GAF-002-202611241725-[Feat]-bridge-mac-bridge.md)
+- **Status:** Accepted (GAF-002 canvas, "Can generate", 11-24)
+- **Date:** 2026-11-24
+- **Change:** [`GAF-002`](../../spdd/prompt/GAF-002-202611241725-[Feat]-bridge-mac-bridge.md)
 
-## Contexto
+## Context
 
-O SSD fica na porta do iPhone, e a edição acontece no Mac, no DaVinci Resolve dirigido pelo Claude Code. O Mac não pode guardar a mídia nem o cache. No Postal (PST-046, ADR 0051 de lá), o NFSv3 foi medido: sem cache no Mac, 83 MB/s pelo hotspot, e o Resolve renderizando no SSD pela rede.
+The SSD sits on the iPhone's port, and editing happens on the Mac, in DaVinci Resolve driven by Claude Code. The Mac cannot keep the media or the cache. In Postal (PST-046, its ADR 0051), NFSv3 was measured: no cache on the Mac, 83 MB/s over the hotspot, and Resolve rendering on the SSD over the network.
 
-## Decisão
+## Decision
 
-- O iPhone serve só a pasta do Gaffer no SSD, por NFSv3 e MOUNT numa porta TCP, a 2049, com o servidor portado do Postal e sem dependência.
-- Só um Mac pareado por vez.
-  - O pareamento é por um canal de controle Bonjour (`_gaffer-bridge._tcp`), com um código de 6 dígitos que aparece nos dois aparelhos e é confirmado no iPhone.
-  - O NFS aceita só o endereço do Mac pareado.
-- A ponte pausa durante o take (`NFS3ERR_JUKEBOX`).
+- The iPhone serves only the Gaffer folder on the SSD, over NFSv3 and MOUNT on a TCP port, at 2049, with the server ported from Postal and no dependency.
+- Only one paired Mac at a time.
+  - Pairing is over a Bonjour control channel (`_gaffer-bridge._tcp`), with a 6-digit code that appears on both devices and is confirmed on the iPhone.
+  - NFS accepts only the paired Mac's address.
+- The bridge pauses during the take (`NFS3ERR_JUKEBOX`).
 
-## Consequências
+## Consequences
 
-- O Mac edita sem crescer o próprio disco.
-- O NFSv3 não tem cifra: a defesa é o pareamento, o endereço fixo, o hotspot e o Parar.
-- O iOS pode encerrar a tarefa contínua; o app avisa.
+- The Mac edits without growing its own disk.
+- NFSv3 has no encryption: the defense is pairing, the fixed address, the hotspot and Stop.
+- iOS may end the continuous task; the app warns.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **WebDAV:** enche o Mac com cache.
-- **SMB:** usuário e senha, e uma dependência grande.
-- **O primeiro Mac que chega, sem código** (Postal): fraco numa rede compartilhada.
+- **WebDAV:** fills the Mac with cache.
+- **SMB:** username and password, and a large dependency.
+- **The first Mac that arrives, no code** (Postal): weak on a shared network.

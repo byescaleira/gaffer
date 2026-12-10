@@ -1,27 +1,27 @@
-# 0001. Registrar decisões em ADRs
+# 0001. Record decisions in ADRs
 
-- **Estado:** Aceito
-- **Data:** 2026-11-23
-- **Mudança:** nenhuma
+- **Status:** Accepted
+- **Date:** 2026-11-23
+- **Change:** none
 
-## Contexto
+## Context
 
-O Gaffer nasceu do template do plugin `byescaleira-workspace`, que trazia um único `docs/decisions.md` em ordem cronológica. Num arquivo único, as decisões se misturam, ficam longas e não dizem quais ainda valem; agentes sem contexto precisam ler tudo para achar a regra atual. O repositório segue o SPDD: cada mudança tem a análise e o REASONS Canvas em `spdd/`, que dizem o que o código faz e por quê naquela mudança; a decisão que vale além de uma mudança precisa de um lugar próprio, estável e com estado.
+Gaffer was born from the `byescaleira-workspace` plugin template, which brought a single `docs/decisions.md` in chronological order. In a single file, decisions get mixed, grow long and do not say which ones still hold; agents without context have to read everything to find the current rule. The repository follows SPDD: each change has its analysis and REASONS Canvas in `spdd/`, which say what the code does and why in that change; a decision that holds beyond one change needs its own place, stable and with a status.
 
-## Decisão
+## Decision
 
-- Registre cada decisão de arquitetura, dados, dependências, plataforma, monetização ou exceção da auditoria num ADR em `docs/adr/NNNN-<titulo>.md`, a partir do modelo [0000-template.md](0000-template.md), e acrescente a linha no [índice](README.md).
-- Um ADR por decisão, curto, em pt-BR, com título de arquivo em inglês.
-- ADR aceito não é reescrito: quando a decisão muda, um ADR novo o substitui e o antigo ganha o estado **Substituído por NNNN**.
-- O `docs/decisions.md` fica como histórico do que foi decidido antes deste ADR e não recebe entradas novas.
+- Record each decision on architecture, data, dependencies, platform, monetization or audit exception in an ADR at `docs/adr/NNNN-<titulo>.md`, from the template [0000-template.md](0000-template.md), and add the line to the [index](README.md).
+- One ADR per decision, short, in pt-BR, with the file title in English.
+- An accepted ADR is not rewritten: when the decision changes, a new ADR supersedes it and the old one gets the status **Superseded by NNNN**.
+- `docs/decisions.md` stays as the history of what was decided before this ADR and receives no new entries.
 
-## Consequências
+## Consequences
 
-- Cada decisão tem um link estável, citável em análises, canvases (seção Approach), commits e revisões.
-- O estado de cada decisão (Proposto, Aceito, Substituído) fica explícito; o ADR nasce Proposto com o canvas e vira Aceito com o ok do canvas.
-- Toda mudança com decisão que vale além dela inclui o ADR no mesmo commit; a revisão contra o canvas (`spdd-code-review`) confere isso.
+- Each decision has a stable link, citable in analyses, canvases (Approach section), commits and reviews.
+- The status of each decision (Proposed, Accepted, Superseded) is explicit; the ADR is born Proposed with the canvas and becomes Accepted with the canvas's ok.
+- Every change with a decision that holds beyond it includes the ADR in the same commit; the review against the canvas (`spdd-code-review`) checks this.
 
-## Alternativas consideradas
+## Alternatives considered
 
-- **Continuar só com `docs/decisions.md`:** simples, mas mistura decisões vivas e substituídas e cresce sem índice.
-- **Decisões só nas mensagens de commit ou nos canvases:** ficam presas a uma mudança, somem do caminho de quem lê o código e não têm estado.
+- **Keep only `docs/decisions.md`:** simple, but it mixes live and superseded decisions and grows without an index.
+- **Decisions only in commit messages or canvases:** they stay tied to one change, disappear from the path of whoever reads the code and have no status.

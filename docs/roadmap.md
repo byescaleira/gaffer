@@ -1,24 +1,24 @@
 # Roadmap
 
-O que o Gaffer vai ganhar, por fase. Cada fase diz o que entrega, a tecnologia e o tamanho; os pré-requisitos técnicos ficam no [backlog.md](backlog.md) e cada fase vira uma ou mais mudanças em [spdd/](../spdd/README.md), cada uma com análise, canvas e ID próprios.
+What Gaffer will gain, by phase. Each phase says what it delivers, the technology and the size; technical prerequisites are in [backlog.md](backlog.md) and each phase becomes one or more changes in [spdd/](../spdd/README.md), each with its own analysis, canvas and ID.
 
-## Como dimensionar
+## How to size
 
-- **S:** uma sessão; uma mudança pequena, sem dado novo nem tela nova (ajuste, texto, flag, integração já pronta no template). Vai direto ao código, sem análise nem canvas.
-- **M:** uma tela ou entidade nova com testes, sem migração delicada. Análise e canvas, com o ok do usuário no canvas antes do código.
-- **L:** dado novo com migração, serviço externo, plataforma nova ou fluxo inteiro. Fase L que puder ser dividida vira duas fases M; a que não puder vira histórias (`spdd-story`) e segue como M, com um canvas por história.
-- **Mantenha a 1.0 com até ~8 fases.** Passou disso, corte escopo para depois da 1.0 antes de começar; o template já traz a base (fase 0) pronta, então não refaça o que ele entrega.
+- **S:** one session; a small change, with no new data or new screen (adjustment, text, flag, integration already ready in the template). Goes straight to code, with no analysis or canvas.
+- **M:** a new screen or entity with tests, without a delicate migration. Analysis and canvas, with the user's ok on the canvas before code.
+- **L:** new data with migration, external service, new platform or a whole flow. An L phase that can be split becomes two M phases; one that cannot becomes stories (`spdd-story`) and proceeds as M, with one canvas per story.
+- **Keep 1.0 to about 8 phases.** Past that, cut scope to after 1.0 before starting; the template already brings the base (phase 0) ready, so do not redo what it delivers.
 
-## Fases
+## Phases
 
-| Fase | Entrega | Tecnologia | Tamanho | Mudança | Estado |
+| Phase | Delivers | Technology | Size | Change | Status |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Base: estrutura por feature, design system, Ajustes (Aparência, Idioma, Guias, Sobre), guias com Lottie, flags, deep links, dez idiomas, lint, scripts, CI, site, ponte e admin | Template `byescaleira-workspace` | S | nenhuma | pronta |
-| 1 | Ponte com o Mac: o iPhone serve o SSD externo ao Mac por NFSv3 (pareamento com o primeiro Mac, Hotspot pessoal ou Wi-Fi, Live Activity com Parar); o app do Mac monta em `~/GafferSSD` e prepara o projeto do Resolve com cache, galeria, proxies e renders no SSD, para o Claude Code editar pelo MCP sem ocupar o disco do Mac | Servidor NFSv3 + MOUNT (portado do Postal, PST-046), `BGContinuedProcessingTask`, ActivityKit, app do Mac (`mount_nfs`, fora da Mac App Store a confirmar) | M | `GAF-002` | em andamento |
-| 2 | Loja: compra, onboarding, ajuda contextual, site e envio | StoreKit, guias, `app-store-release.md` | M | `GAF-003` | a desenhar |
+| 0 | Base: structure by feature, design system, Settings (Appearance, Language, Guides, About), guides with Lottie, flags, deep links, ten languages, lint, scripts, CI, site, bridge and admin | `byescaleira-workspace` template | S | none | done |
+| 1 | Bridge with the Mac: the iPhone serves the external SSD to the Mac over NFSv3 (pairing with the first Mac, Personal Hotspot or Wi-Fi, Live Activity with Stop); the Mac app mounts at `~/GafferSSD` and prepares the Resolve project with cache, gallery, proxies and renders on the SSD, for Claude Code to edit through MCP without taking up the Mac's disk | NFSv3 + MOUNT server (ported from Postal, PST-046), `BGContinuedProcessingTask`, ActivityKit, Mac app (`mount_nfs`, outside the Mac App Store to be confirmed) | M | `GAF-002` | in progress |
+| 2 | Store: purchase, onboarding, contextual help, site and submission | StoreKit, guides, `app-store-release.md` | M | `GAF-003` | to be designed |
 
-Em 2026-12-03 o Gaffer passou a ser só a ponte ([ADR 0007](adr/0007-the-app-is-only-the-bridge.md)): a gravação é no Osmo Pocket 3 em D-Log M, e as fases de câmera (captura, o Gaffer, look, foto RAW, formatos de rede e guia do Pocket 3) saíram. A fase 1 (`GAF-001`) foi feita e removida; o código fica na tag `camera-last`.
+On 2026-12-03 Gaffer became only the bridge ([ADR 0007](adr/0007-the-app-is-only-the-bridge.md)): recording is on the Osmo Pocket 3 in D-Log M, and the camera phases (capture, the gaffer, look, RAW photo, network formats and Pocket 3 guide) went out. Phase 1 (`GAF-001`) was done and removed; the code stays at the `camera-last` tag.
 
-## Depois da 1.0
+## After 1.0
 
-- Widgets e controles (WidgetKit), App Intents, notificações, assinatura (StoreKit), onboarding, conforme `references/` da skill `byescaleira-sdd`.
+- Widgets and controls (WidgetKit), App Intents, notifications, subscription (StoreKit), onboarding, according to the `references/` of the `byescaleira-sdd` skill.
