@@ -61,7 +61,7 @@ scripts/test.sh
 | [Architecture](docs/architecture.md) | Modules and how they talk |
 | [Agents](AGENTS.md) | Rules for coding agents |
 
-The documents inside the repository (`docs/`, `spdd/`, `admin/` and `bridge/`) are in Portuguese.
+The documents in `docs/`, `admin/` and `bridge/` are in English. The change history in `spdd/`, the research and evidence records in `docs/` and the agent rules stay in Portuguese, as they were written.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mark-dark.svg"><img src="docs/readme/mark-light.svg" alt="" width="24"></picture> License
 

@@ -1,10 +1,10 @@
-# Validação
+# Validation
 
-Como verificar o Gaffer antes de uma versão, do automático ao que depende de aparelhos e dados reais. O caminho até a loja está em [app-store/README.md](app-store/README.md); as compras no sandbox, em [subscription-sandbox.md](subscription-sandbox.md); a atualização obrigatória, em [force-update.md](force-update.md).
+How to verify Gaffer before a version, from the automatic to what depends on real devices and data. The path to the store is in [app-store/README.md](app-store/README.md); sandbox purchases, in [subscription-sandbox.md](subscription-sandbox.md); the forced update, in [force-update.md](force-update.md).
 
-## Automático
+## Automatic
 
-Rode antes de cada commit; o Xcode Cloud repete os mesmos passos.
+Run before each commit; Xcode Cloud repeats the same steps.
 
 ```sh
 scripts/format.sh
@@ -14,87 +14,87 @@ scripts/test.sh
 scripts/audit.sh
 ```
 
-- Zero warnings em iOS, macOS, visionOS e nos testes do pacote.
-- `scripts/test.sh` usa o simulador só pelo sim-monitor (`scripts/simulator.sh acquire`, `GAFFER_TEST_DESTINATION="platform=iOS Simulator,id=<udid>"`, `release`).
-- `scripts/ui-test.sh` confere o layout em telas grandes (iPad).
-- `scripts/store-test.sh` roda o `GafferStoreTests` com o test plan `StoreKit` (ver [subscription-sandbox.md](subscription-sandbox.md#storekit-local)).
-- `scripts/audit.sh` só roda quando o pacote tiver o target `GafferAudit` (migração, preview e volume).
-- Testes que dependem do modelo de linguagem do sistema falham no simulador; rode-os no aparelho e não conte como regressão.
+- Zero warnings on iOS, macOS, visionOS and in the package tests.
+- `scripts/test.sh` uses the simulator only through sim-monitor (`scripts/simulator.sh acquire`, `GAFFER_TEST_DESTINATION="platform=iOS Simulator,id=<udid>"`, `release`).
+- `scripts/ui-test.sh` checks the layout on large screens (iPad).
+- `scripts/store-test.sh` runs `GafferStoreTests` with the `StoreKit` test plan (see [subscription-sandbox.md](subscription-sandbox.md#local-storekit)).
+- `scripts/audit.sh` only runs when the package has the `GafferAudit` target (migration, preview and volume).
+- Tests that depend on the system language model fail in the simulator; run them on the device and do not count it as a regression.
 
-## Antes de distribuir
+## Before distributing
 
-Roteiro manual a cada build candidata. Marque cada item na build que vai para a revisão e anote o número da build.
+Manual script on each candidate build. Check each item on the build that goes to review and note the build number.
 
-Build: `____` · Data: `__/__/____`
+Build: `____` · Date: `__/__/____`
 
-### Aparelhos
+### Devices
 
-- [ ] iPhone físico com a build do TestFlight (Release, ambiente de produção do CloudKit).
-- [ ] Segundo aparelho assinado com a mesma conta do iCloud (iPad ou outro iPhone).
-- [ ] Mac com o app de macOS, se a versão for para o Mac.
-- [ ] Apple Vision Pro ou simulador de visionOS, se a versão for para o visionOS.
-- [ ] Cada plataforma do envio tem capturas reais dela (ver [app-store/media/README.md](app-store/media/README.md)).
+- [ ] Physical iPhone with the TestFlight build (Release, CloudKit production environment).
+- [ ] Second device signed in with the same iCloud account (iPad or another iPhone).
+- [ ] Mac with the macOS app, if the version goes to the Mac.
+- [ ] Apple Vision Pro or visionOS simulator, if the version goes to visionOS.
+- [ ] Each platform in the submission has real captures of it (see [app-store/media/README.md](app-store/media/README.md)).
 
-### CloudKit em dois aparelhos
+### CloudKit on two devices
 
-- [ ] Schema publicado em Production pelo usuário no CloudKit Console.
-- [ ] Criar no aparelho A e ver chegar no B; editar no B e ver voltar no A.
-- [ ] Excluir num aparelho e conferir que some no outro.
-- [ ] Offline num aparelho: criar e editar, reconectar e conferir que nada se perde nem duplica.
-- [ ] Conflito: editar o mesmo item nos dois aparelhos sem rede e reconectar; o resultado é previsível.
-- [ ] Duas janelas no iPad (e no Mac) mostram a mesma mudança.
-- [ ] Conta do iCloud desligada ou cheia: o app continua funcionando com o banco local.
+- [ ] Schema published to Production by the user in the CloudKit Console.
+- [ ] Create on device A and see it arrive on B; edit on B and see it come back on A.
+- [ ] Delete on one device and check that it disappears on the other.
+- [ ] Offline on one device: create and edit, reconnect and check that nothing is lost or duplicated.
+- [ ] Conflict: edit the same item on both devices without network and reconnect; the result is predictable.
+- [ ] Two windows on the iPad (and on the Mac) show the same change.
+- [ ] iCloud account turned off or full: the app keeps working with the local database.
 
-### Backup e exportação
+### Backup and export
 
-- [ ] Exportar os dados (JSON) e abrir o arquivo: tudo presente e legível.
-- [ ] Apagar tudo, importar o backup e conferir contagens e totais.
-- [ ] Importar num segundo aparelho com iCloud e ver os registros chegarem ao primeiro.
-- [ ] Exportar continua livre sem assinatura e na tela de atualização obrigatória.
+- [ ] Export the data (JSON) and open the file: everything present and readable.
+- [ ] Delete everything, import the backup and check counts and totals.
+- [ ] Import on a second device with iCloud and see the records reach the first.
+- [ ] Export stays free without a subscription and on the forced update screen.
 
-### Interface por plataforma
+### Interface by platform
 
-- [ ] iPhone retrato e paisagem: criar, editar e excluir em cada editor.
-- [ ] iPad: barra lateral, inspetor, Split View e Stage Manager; rotação com editor aberto.
-- [ ] Mac: janela redimensionada, Ajustes em janela própria, atalhos de teclado e menus.
-- [ ] visionOS: ornamentos, profundidade e alvos de toque.
-- [ ] Tema claro e escuro, cada cor de destaque e os 10 idiomas (textos longos em alemão e russo, sem corte).
-- [ ] Estados vazios com exemplo e guia; erros com mensagem e saída.
+- [ ] iPhone portrait and landscape: create, edit and delete in each editor.
+- [ ] iPad: sidebar, inspector, Split View and Stage Manager; rotation with an editor open.
+- [ ] Mac: resized window, Settings in its own window, keyboard shortcuts and menus.
+- [ ] visionOS: ornaments, depth and touch targets.
+- [ ] Light and dark theme, each accent color and the 10 languages (long texts in German and Russian, with no cut-off).
+- [ ] Empty states with an example and a guide; errors with a message and a way out.
 
-### Acessibilidade
+### Accessibility
 
-- [ ] VoiceOver: cada controle tem rótulo, valor e dica; ordem de leitura faz sentido; gráficos e barras têm resumo.
-- [ ] Dynamic Type até o maior tamanho de acessibilidade, sem texto cortado nem sobreposto.
-- [ ] Reduzir movimento e o Modo Pouca Energia deixam as animações Lottie no pôster; sem eles, a entrada toca uma vez e o ciclo repete sem salto.
-- [ ] Contraste aumentado e Diferenciar sem cor: o estado não depende só da cor.
+- [ ] VoiceOver: each control has a label, value and hint; reading order makes sense; charts and bars have a summary.
+- [ ] Dynamic Type up to the largest accessibility size, with no cut-off or overlapping text.
+- [ ] Reduce Motion and Low Power Mode leave the Lottie animations on the poster; without them, the intro plays once and the cycle repeats without a jump.
+- [ ] Increased contrast and Differentiate Without Color: the state does not depend on color alone.
 
-### Integrações no aparelho
+### Integrations on the device
 
-- [ ] App Intents e App Shortcuts: frases da Siri em pt-BR e em inglês, e no app Atalhos.
-- [ ] Widgets em cada tamanho, com dados reais, e tocando para abrir a tela certa.
-- [ ] Controles da Central de Controle e do botão de Ação, se houver.
-- [ ] Notificações com ação, deep links (`gaffer://...`) e links universais.
-- [ ] Face ID, câmera e outras permissões: pedido, recusa e caminho para os Ajustes.
+- [ ] App Intents and App Shortcuts: Siri phrases in pt-BR and in English, and in the Shortcuts app.
+- [ ] Widgets in each size, with real data, and tapping to open the right screen.
+- [ ] Control Center and Action button controls, if there are any.
+- [ ] Notifications with an action, deep links (`gaffer://...`) and universal links.
+- [ ] Face ID, camera and other permissions: request, refusal and the path to Settings.
 
-### Compras no sandbox
+### Sandbox purchases
 
-Roteiro completo em [subscription-sandbox.md](subscription-sandbox.md).
+Full script in [subscription-sandbox.md](subscription-sandbox.md).
 
-- [ ] Assinar com o teste grátis e ver o estado "Free Trial" com a data de término.
-- [ ] Renovação acelerada vira assinatura paga sem ação da pessoa.
-- [ ] Desligar a renovação mantém o Gaffer Pro até a data e depois volta o paywall.
-- [ ] Restaurar compras num segundo aparelho com o app recém-instalado.
-- [ ] Pedir para Comprar (Ask to Buy) fica pendente e libera quando aprovado.
+- [ ] Subscribe with the free trial and see the "Free Trial" state with the end date.
+- [ ] Accelerated renewal becomes a paid subscription with no action from the person.
+- [ ] Turning off renewal keeps Gaffer Pro until the date and then the paywall returns.
+- [ ] Restore purchases on a second device with the freshly installed app.
+- [ ] Ask to Buy stays pending and unlocks when approved.
 
-### Atualização obrigatória
+### Required update
 
-Detalhes em [force-update.md](force-update.md#como-testar).
+Details in [force-update.md](force-update.md#how-to-test).
 
-- [ ] Política `AppRelease` com a mínima acima da build instalada bloqueia o app ao abrir.
-- [ ] Modo avião e reabrir: continua bloqueado (vale o cache).
-- [ ] **Export Data** funciona na tela de bloqueio; **Update** abre a página do app na App Store.
-- [ ] Baixar a mínima no admin e voltar ao primeiro plano depois de 1 minuto: o bloqueio sai.
-- [ ] Só a recomendada acima: o aviso aparece uma única vez para aquela versão.
-- [ ] Política final em Production deixa a build da revisão em `current`.
+- [ ] `AppRelease` policy with the minimum above the installed build blocks the app on launch.
+- [ ] Airplane mode and reopen: still blocked (the cache applies).
+- [ ] **Export Data** works on the block screen; **Update** opens the app's page on the App Store.
+- [ ] Lower the minimum in the admin and return to the foreground after 1 minute: the block leaves.
+- [ ] Only the recommended above: the notice appears a single time for that version.
+- [ ] The final policy in Production leaves the review build at `current`.
 
-No simulador o app usa o banco local com CloudKit desligado; nos aparelhos, o container `iCloud.gaffer` precisa das capabilities e da assinatura.
+In the simulator the app uses the local database with CloudKit off; on devices, the `iCloud.gaffer` container needs the capabilities and the signing.

@@ -1,129 +1,129 @@
 # DESIGN.md: byescaleira
 
-Este é o contrato visual da byescaleira para agentes e ferramentas que desenham telas (Claude Code, Open Design, o `ux-designer`). Ele é gerado de `design-system/tokens.json` no repositório byescaleira-workspace. Não o edite no projeto: o valor muda no workspace, e o `bin/design-system sync` traz a cópia nova.
+This is byescaleira's visual contract for agents and tools that design screens (Claude Code, Open Design, the `ux-designer`). It is generated from `design-system/tokens.json` in the byescaleira-workspace repository. Do not edit it in the project: the value changes in the workspace, and `bin/design-system sync` brings the new copy.
 
 ## Overview
 
-- **Nativo Apple primeiro.** Nos apps, o fundo e as linhas são os do sistema; na web, o fundo frio do Enxame (`--background`) e cartões (`--row`) por cima, sem sombra. A estrutura é do sistema operacional, e a personalidade vem da tipografia e da cor com significado.
-- **Uma marca só.** Todos os produtos usam o magenta (`--tint`) como cor de ação; não há cor de identidade por produto (ADR 0009). O resto é este sistema.
-- **A HIG vem antes de qualquer token** nos apps: `List`, `Form`, folhas, barra de abas e vidro do sistema.
+- **Apple native first.** In the apps, the background and lines are the system's; on the web, the Enxame cool background (`--background`) with cards (`--row`) on top, no shadow. The structure comes from the operating system, and the personality comes from the typography and from color with meaning.
+- **One brand only.** All products use magenta (`--tint`) as the action color; there is no identity color per product (ADR 0009). The rest is this system.
+- **The HIG comes before any token** in the apps: `List`, `Form`, sheets, tab bar and system glass.
 
 ## Colors
 
-| Variável | Claro | Escuro | HC claro | HC escuro | Uso |
+| Variable | Light | Dark | HC light | HC dark | Use |
 | --- | --- | --- | --- | --- | --- |
-| `--background` | `#f4f3f8` | `#08080c` |  |  | Fundo da página na web, frio e quase neutro. Os apps Apple usam o fundo do sistema. |
-| `--row` | `#ffffff` | `#16161d` |  |  | Cartões e grupos sobre o fundo, sem sombra. |
-| `--elevated` | `#fdfdff` | `#22222a` |  |  | Superfície acima do cartão: folha, menu e popover. |
-| `--label` | `#0b0b10` | `#f4f3f8` |  |  | Texto principal. |
-| `--secondary` | `#5e5e6a` | `#9a9aa8` |  |  | Texto secundário, legendas e metadados. |
-| `--separator` | `rgba(60, 60, 67, 0.18)` | `rgba(84, 84, 88, 0.6)` |  |  | Fio entre linhas e a borda da barra. |
-| `--fill` | `rgba(120, 120, 128, 0.12)` | `rgba(118, 118, 128, 0.24)` |  |  | Botão secundário e pílulas neutras. |
-| `--on-color` | `#ffffff` | `#000000` |  |  | Texto e ícone sobre uma cor cheia: branco no claro, preto no escuro. |
-| `--on-tint` | `#ffffff` | `#000000` |  |  | Texto do botão principal sobre o magenta. |
-| `--night` | `#08080c` | `#16161d` |  |  | Faixa escura de destaque, uma por página. |
-| `--night-label` | `#f4f3f8` | `#f4f3f8` |  |  | Texto na faixa. |
-| `--night-secondary` | `#9a9aa8` | `#9a9aa8` |  |  | Texto secundário na faixa. |
-| `--night-separator` | `rgba(84, 84, 88, 0.6)` | `rgba(84, 84, 88, 0.6)` |  |  | Fio na faixa. |
-| `--night-tint` | `#ff6a84` | `#ff6a84` |  |  | Destaque da marca na faixa. |
-| `--night-on-tint` | `#000000` | `#000000` |  |  | Texto do botão principal na faixa. |
-| `--night-on-color` | `#000000` | `#000000` |  |  | Ícone sobre cor cheia na faixa. |
-| `--night-fill` | `rgba(255, 255, 255, 0.16)` | `rgba(255, 255, 255, 0.16)` |  |  | Botão secundário na faixa. |
-| `--night-positive` | `#51daa7` | `#51daa7` |  |  | Positivo na faixa. |
-| `--night-warning` | `#fea754` | `#fea754` |  |  | Atenção na faixa. |
-| `--tint` | `#cc134f` | `#ff6a84` | `#a4043c` | `#ff9eaa` | A marca: link, foco, botão principal. Igual em todos os produtos. |
-| `--cyan` | `#037a84` | `#2ad5e5` | `#055b63` | `#4ae9f9` | A segunda voz: informação, dica e destaque secundário, em pouca área. |
-| `--positive` | `#067f5c` | `#51daa7` | `#045d42` | `#68eeba` | Positivo, em uso, concluído. |
-| `--negative` | `#bd3403` | `#fe7550` | `#982700` | `#ffa289` | Negativo, estouro, apagar. Laranja-avermelhado, longe do magenta da marca. |
-| `--warning` | `#a45e02` | `#fea754` | `#7b4501` | `#ffc38f` | Atenção. |
-| `--pro` | `#8c6a05` | `#f9c647` | `#684e00` | `#ffd986` | Tudo que é pago: o ouro do Pro. |
-| `--info` | `var(--cyan)` | `var(--cyan)` | | | Alias de --cyan. A segunda voz: informação, dica e destaque secundário, em pouca área. |
+| `--background` | `#f4f3f8` | `#08080c` |  |  | Page background on the web, cool and almost neutral. The Apple apps use the system background. |
+| `--row` | `#ffffff` | `#16161d` |  |  | Cards and groups on the background, no shadow. |
+| `--elevated` | `#fdfdff` | `#22222a` |  |  | Surface above the card: sheet, menu and popover. |
+| `--label` | `#0b0b10` | `#f4f3f8` |  |  | Main text. |
+| `--secondary` | `#5e5e6a` | `#9a9aa8` |  |  | Secondary text, captions and metadata. |
+| `--separator` | `rgba(60, 60, 67, 0.18)` | `rgba(84, 84, 88, 0.6)` |  |  | Line between rows and the bar's border. |
+| `--fill` | `rgba(120, 120, 128, 0.12)` | `rgba(118, 118, 128, 0.24)` |  |  | Secondary button and neutral pills. |
+| `--on-color` | `#ffffff` | `#000000` |  |  | Text and icon on a solid color: white in light, black in dark. |
+| `--on-tint` | `#ffffff` | `#000000` |  |  | Text of the main button on magenta. |
+| `--night` | `#08080c` | `#16161d` |  |  | Dark highlight band, one per page. |
+| `--night-label` | `#f4f3f8` | `#f4f3f8` |  |  | Text on the band. |
+| `--night-secondary` | `#9a9aa8` | `#9a9aa8` |  |  | Secondary text on the band. |
+| `--night-separator` | `rgba(84, 84, 88, 0.6)` | `rgba(84, 84, 88, 0.6)` |  |  | Line on the band. |
+| `--night-tint` | `#ff6a84` | `#ff6a84` |  |  | Brand highlight on the band. |
+| `--night-on-tint` | `#000000` | `#000000` |  |  | Text of the main button on the band. |
+| `--night-on-color` | `#000000` | `#000000` |  |  | Icon on a solid color on the band. |
+| `--night-fill` | `rgba(255, 255, 255, 0.16)` | `rgba(255, 255, 255, 0.16)` |  |  | Secondary button on the band. |
+| `--night-positive` | `#51daa7` | `#51daa7` |  |  | Positive on the band. |
+| `--night-warning` | `#fea754` | `#fea754` |  |  | Warning on the band. |
+| `--tint` | `#cc134f` | `#ff6a84` | `#a4043c` | `#ff9eaa` | The brand: link, focus, main button. The same in all products. |
+| `--cyan` | `#037a84` | `#2ad5e5` | `#055b63` | `#4ae9f9` | The second voice: information, tip and secondary highlight, in a small area. |
+| `--positive` | `#067f5c` | `#51daa7` | `#045d42` | `#68eeba` | Positive, in use, done. |
+| `--negative` | `#bd3403` | `#fe7550` | `#982700` | `#ffa289` | Negative, overrun, delete. Reddish orange, far from the brand magenta. |
+| `--warning` | `#a45e02` | `#fea754` | `#7b4501` | `#ffc38f` | Warning. |
+| `--pro` | `#8c6a05` | `#f9c647` | `#684e00` | `#ffd986` | Everything that is paid: the gold of Pro. |
+| `--info` | `var(--cyan)` | `var(--cyan)` | | | Alias of --cyan. The second voice: information, tip and secondary highlight, in a small area. |
 
-Depreciadas, saem na 3.0.0: `--retro-mustard` → `--warning`, `--retro-orange` → `--negative`, `--retro-rust` → `--negative`, `--retro-olive` → `--positive`, `--retro-teal` → `--cyan`, `--retro-denim` → `--cyan`, `--retro-plum` → `--tint`, `--retro-brown` → `--pro`, `--retro-cream` → `--neutral-2`.
+Deprecated, removed in 3.0.0: `--retro-mustard` → `--warning`, `--retro-orange` → `--negative`, `--retro-rust` → `--negative`, `--retro-olive` → `--positive`, `--retro-teal` → `--cyan`, `--retro-denim` → `--cyan`, `--retro-plum` → `--tint`, `--retro-brown` → `--pro`, `--retro-cream` → `--neutral-2`.
 
-Regras:
-- **Cor só para significado.** `--tint` é o magenta da marca (link, foco, botão principal). `--cyan` (com o alias `--info`) é a segunda voz, em pouca área. Positivo é `--positive`, negativo `--negative` (laranja-avermelhado, nunca o magenta), atenção `--warning` e tudo que é pago `--pro` (ouro).
-- **Marca e negativo nunca se confundem:** o build mede a distância entre `--tint` e `--negative` em OKLab e reprova abaixo de 0,07.
-- **Contraste aumentado:** cada papel tem a variante HC, com 7:1, usada com `prefers-contrast: more` na web e com Aumentar contraste no app.
-- **A cor nunca é o único sinal.** O estado vai também em texto ou ícone.
-- **O contraste é medido, nunca estimado:** texto com pelo menos 4,5:1 em cada fundo e em cada tema, ícone sobre cor cheia com 3:1. A tabela medida está na skill `design-system`, `references/tokens.md`.
-- **Chip só sobre `--row`.** O fundo do chip fica a 6% no claro e 12% no escuro na web, e a 20% no app.
+Rules:
+- **Color only for meaning.** `--tint` is the brand magenta (link, focus, main button). `--cyan` (with the alias `--info`) is the second voice, in a small area. Positive is `--positive`, negative is `--negative` (reddish orange, never magenta), warning is `--warning` and everything paid is `--pro` (gold).
+- **Brand and negative are never confused:** the build measures the distance between `--tint` and `--negative` in OKLab and fails below 0.07.
+- **Increased contrast:** each role has the HC variant, at 7:1, used with `prefers-contrast: more` on the web and with Increase Contrast in the app.
+- **Color is never the only signal.** The state also goes in text or an icon.
+- **Contrast is measured, never estimated:** text at least 4.5:1 on each background and in each theme, icon on a solid color at 3:1. The measured table is in the `design-system` skill, `references/tokens.md`.
+- **Chip only on `--row`.** The chip background is at 6% in light and 12% in dark on the web, and at 20% in the app.
 
 ## Typography
 
 - `--font-body`: `system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif`
-- `--font-emphasis`: `"Bricolage Grotesque", var(--font-body)` (pesos 200 800, largura 75% 100%)
+- `--font-emphasis`: `"Bricolage Grotesque", var(--font-body)` (weights 200 800, width 75% 100%)
 
-| Estilo | Família | Tamanho | Peso | Uso |
+| Style | Family | Size | Weight | Use |
 | --- | --- | --- | --- | --- |
-| `body` | sistema | 17px | 400 | Todo texto corrido, na fonte do sistema (SF Pro nos aparelhos Apple). |
-| `brand` | Bricolage Grotesque | 20px | 700 | O nome ao lado do ícone na barra (bs-brand). |
-| `button` | Bricolage Grotesque | 17px | 700 | Rótulo do botão principal e do secundário (bs-button). |
-| `button-small` | Bricolage Grotesque | 15px | 700 | Rótulo do botão pequeno (bs-button small). |
-| `chip` | sistema | 13px | 700 | Texto do chip de estado (bs-chip). |
+| `body` | system | 17px | 400 | All running text, in the system font (SF Pro on Apple devices). |
+| `brand` | Bricolage Grotesque | 20px | 700 | The name next to the icon in the bar (bs-brand). |
+| `button` | Bricolage Grotesque | 17px | 700 | Label of the main and secondary button (bs-button). |
+| `button-small` | Bricolage Grotesque | 15px | 700 | Label of the small button (bs-button small). |
+| `chip` | system | 13px | 700 | Text of the state chip (bs-chip). |
 
-Regras:
-- **Corpo na fonte do sistema** (SF Pro nos aparelhos Apple), sem servir a SF por `@font-face`.
-- **Bricolage Grotesque só na ênfase:** títulos, marca, botões e números em destaque. Os títulos grandes usam 800, largura 92% e -0,035em.
-- **Nunca SF arredondada, condensada, mono ou black, nem uma terceira fonte.** No app, a Bricolage vai em `.ttf`; na web, em `.woff2`.
+Rules:
+- **Body in the system font** (SF Pro on Apple devices), without serving SF through `@font-face`.
+- **Bricolage Grotesque only for emphasis:** titles, brand, buttons and highlighted numbers. Large titles use 800, width 92% and -0.035em.
+- **Never rounded, condensed, mono or black SF, and no third font.** In the app, Bricolage goes in `.ttf`; on the web, in `.woff2`.
 
 ## Spacing and radius
 
-| Variável | Valor | Uso |
+| Variable | Value | Use |
 | --- | --- | --- |
-| `--space-hairline` | 2px | Espaço; no app, .spaceHairline. |
-| `--space-2xs` | 4px | Espaço; no app, .space2XS. |
-| `--space-xs` | 6px | Espaço; no app, .spaceXS. |
-| `--space-s` | 8px | Espaço; no app, .spaceS. |
-| `--space-m` | 12px | Espaço; no app, .spaceM. |
-| `--space-l` | 16px | Espaço; no app, .spaceL. |
-| `--space-inset` | 20px | Espaço; no app, .spaceInset. |
-| `--space-xl` | 24px | Espaço; no app, .spaceXL. |
-| `--space-2xl` | 32px | Espaço; no app, .space2XL. |
-| `--space-3xl` | 48px | Espaço só da web (entre seções). |
-| `--space-section` | 120px | Espaço só da web (entre seções). |
-| `--radius-s` | 8px | Raio; no app, .radiusS. |
-| `--radius-m` | 16px | Raio; no app, .radiusM. |
-| `--radius-l` | 22px | Raio; no app, .radiusL. |
-| `--radius-group` | 28px | Grupo de linhas: 28 na web, 26 no app (.radiusGroup). |
-| `--radius-pill` | 999px | Pílula: botões e chips. |
-| `--target` | 44px | Alvo mínimo de toque e de clique. |
-| `--button-height` | 50px | Altura do botão principal. |
-| `--page` | 1180px | Largura máxima da página. |
-| `--readable` | 680px | Largura máxima do texto corrido. |
-| `--nav-height` | 56px | Altura mínima da barra. |
+| `--space-hairline` | 2px | Space; in the app, .spaceHairline. |
+| `--space-2xs` | 4px | Space; in the app, .space2XS. |
+| `--space-xs` | 6px | Space; in the app, .spaceXS. |
+| `--space-s` | 8px | Space; in the app, .spaceS. |
+| `--space-m` | 12px | Space; in the app, .spaceM. |
+| `--space-l` | 16px | Space; in the app, .spaceL. |
+| `--space-inset` | 20px | Space; in the app, .spaceInset. |
+| `--space-xl` | 24px | Space; in the app, .spaceXL. |
+| `--space-2xl` | 32px | Space; in the app, .space2XL. |
+| `--space-3xl` | 48px | Web-only space (between sections). |
+| `--space-section` | 120px | Web-only space (between sections). |
+| `--radius-s` | 8px | Radius; in the app, .radiusS. |
+| `--radius-m` | 16px | Radius; in the app, .radiusM. |
+| `--radius-l` | 22px | Radius; in the app, .radiusL. |
+| `--radius-group` | 28px | Row group: 28 on the web, 26 in the app (.radiusGroup). |
+| `--radius-pill` | 999px | Pill: buttons and chips. |
+| `--target` | 44px | Minimum touch and click target. |
+| `--button-height` | 50px | Height of the main button. |
+| `--page` | 1180px | Maximum page width. |
+| `--readable` | 680px | Maximum width of running text. |
+| `--nav-height` | 56px | Minimum height of the bar. |
 
-Regras:
-- **Espaço, raio e tamanho só por token**, nunca valor solto.
-- **Alvo de toque e de clique de pelo menos 44**, e o botão principal com 50.
-- **O raio do grupo é 26 no app e 28 na web.**
+Rules:
+- **Space, radius and size only through tokens**, never a loose value.
+- **Touch and click target of at least 44**, and the main button at 50.
+- **The group radius is 26 in the app and 28 on the web.**
 
 ## Components
 
-- **Web:** os componentes `bs-*` (`bs-nav`, `bs-brand`, `bs-button`, `bs-chip`, `bs-card`, `bs-group` com `bs-row`, `bs-badge`, `bs-night`), com a anatomia na skill `design-system`, `references/components.md`.
-- **Apps Apple:** os componentes do design system do app (`primaryButton()`, `Chip`, `SymbolBadge`, `EmptyStateView`, `GuideSheet`, `ProgressBar`) e as receitas de tela da skill `byescaleira-sdd` (`screen-recipes.md`, `design-components.md`).
-- **Os estados de cada tela** (vazio, carregando, erro, sem permissão, offline) seguem o `ux.md` da skill `sdd`.
+- **Web:** the `bs-*` components (`bs-nav`, `bs-brand`, `bs-button`, `bs-chip`, `bs-card`, `bs-group` with `bs-row`, `bs-badge`, `bs-night`), with the anatomy in the `design-system` skill, `references/components.md`.
+- **Apple apps:** the app's design system components (`primaryButton()`, `Chip`, `SymbolBadge`, `EmptyStateView`, `GuideSheet`, `ProgressBar`) and the screen recipes of the `byescaleira-sdd` skill (`screen-recipes.md`, `design-components.md`).
+- **The states of each screen** (empty, loading, error, no permission, offline) follow the `ux.md` of the `sdd` skill.
 
 ## Do and don't
 
-- **Faça:** uma ação principal por tela; prévias reais com os componentes do app; lista contínua em `List` (app) ou lista plana (web e macOS).
-- **Faça:** respeite Reduzir movimento. O movimento é opcional e cancelável, anima só `transform` e `opacity`, e o conteúdo aparece sem animação.
-- **Faça:** o vidro (Liquid Glass) só na camada de controles, como a barra. Nunca no conteúdo.
-- **Não faça:** gradiente, roxo, brilho, fundo escuro permanente, pílula acima do título, palavra do título em outra cor, sombra em cartão, anel de progresso, número ou depoimento inventado.
-- **Não faça:** cor de papel como decoração nem `--retro-*`, que estão depreciadas e saem na 3.0.0. Para fundo, borda e estado, use as escalas `--brand-*`, `--cyan-*` e `--neutral-*`.
+- **Do:** one main action per screen; real previews with the app's components; a continuous list in `List` (app) or a flat list (web and macOS).
+- **Do:** respect Reduce Motion. Motion is optional and cancelable, animates only `transform` and `opacity`, and the content appears without animation.
+- **Do:** glass (Liquid Glass) only on the controls layer, like the bar. Never on the content.
+- **Don't:** gradient, purple, glow, permanent dark background, pill above the title, a title word in another color, shadow on a card, progress ring, invented number or testimonial.
+- **Don't:** paper color as decoration or `--retro-*`, which are deprecated and removed in 3.0.0. For background, border and state, use the `--brand-*`, `--cyan-*` and `--neutral-*` scales.
 
 ## Platforms
 
-| Plataforma | O que muda |
+| Platform | What changes |
 | --- | --- |
-| Web | Fundo frio do Enxame, componentes `bs-*`, chips a 6% e 12%, raio do grupo 28, fonte em woff2, lista plana |
-| iPhone e iPad | Fundo e linhas do sistema, papéis em Swift (`Color.enxameTint` e os outros, com Aumentar contraste) no `GafferDesignSystem`, chips a 20%, raio do grupo 26, grupo inset |
-| Mac | Lista plana, `Form .grouped`, comandos na barra de menus |
-| visionOS e Apple TV | Vidro do sistema; na TV, só consumo de conteúdo e foco visível |
+| Web | Enxame cool background, `bs-*` components, chips at 6% and 12%, group radius 28, font in woff2, flat list |
+| iPhone and iPad | System background and lines, roles in Swift (`Color.enxameTint` and the others, with Increase Contrast) in `GafferDesignSystem`, chips at 20%, group radius 26, inset group |
+| Mac | Flat list, `Form .grouped`, commands in the menu bar |
+| visionOS and Apple TV | System glass; on TV, only content consumption and visible focus |
 
 ## Sources
 
-- O design system no Open Design: o pacote `user:byescaleira`, gerado em `design-system/opendesign/byescaleira/` e instalado com `bin/design-system opendesign install`.
-- A skill `design-system` do workspace: os princípios, os componentes, a web, a marca e os tokens medidos.
-- A skill `byescaleira-sdd`: `design-tokens.md`, `design-components.md`, `screen-recipes.md`, `adaptive-layout.md` e `accessibility.md`.
-- A skill `sdd`: o `ux.md`, com os estados e os fluxos.
+- The design system in Open Design: the `user:byescaleira` package, generated in `design-system/opendesign/byescaleira/` and installed with `bin/design-system opendesign install`.
+- The workspace's `design-system` skill: the principles, the components, the web, the brand and the measured tokens.
+- The `byescaleira-sdd` skill: `design-tokens.md`, `design-components.md`, `screen-recipes.md`, `adaptive-layout.md` and `accessibility.md`.
+- The `sdd` skill: the `ux.md`, with the states and the flows.

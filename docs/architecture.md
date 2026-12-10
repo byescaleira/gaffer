@@ -1,8 +1,8 @@
-# Arquitetura
+# Architecture
 
-O Gaffer segue a arquitetura padrão dos apps do Rafael (skill `byescaleira-sdd`, `references/architecture.md`): um projeto Xcode fino que abre o banco e entrega a janela ao pacote `GafferKit`, com um target por feature. As features não se importam; navegam pedindo uma `Route` ao `AppShell`. Models `@MainActor @Observable` chegam às telas pelo `Environment`.
+Gaffer follows the standard architecture of Rafael's apps (`byescaleira-sdd` skill, `references/architecture.md`): a thin Xcode project that opens the database and hands the window to the `GafferKit` package, with one target per feature. Features do not import each other; they navigate by asking `Route` for a `AppShell`. `@MainActor @Observable` models reach the screens through the `Environment`.
 
-## Repositório
+## Repository
 
 ```text
 gaffer/
@@ -19,26 +19,26 @@ gaffer/
 
 ## Targets
 
-| Target | Responsabilidade | Depende de |
+| Target | Responsibility | Depends on |
 | --- | --- | --- |
-| `GafferDomain` | Regras de captura (`Capture/`), valores (`YearMonth`), `Repositories` (vazio até a primeira entidade), `GafferError`, `AppLanguage`/`String(appLocalized:)`, `RemoteFlag` | nada |
-| `GafferData` | `GafferDatabase` (SwiftData + CloudKit `iCloud.gaffer`, arquivo `Gaffer.store` na Application Support do app, nunca no App Group), `GafferStore` (`@ModelActor`), schema versionado (vazio até a primeira entidade), `CloudKitFlagSource` | Domain |
-| `GafferDesignSystem` | Tokens, estilos, modifiers, layouts e componentes sem regra de negócio | nada |
-| `GafferResource` | Prévia do ícone e animações Lottie embutidas (`GafferResourceAnimation`) | nada |
-| `FeatureCore` | `SessionModel`, navegação (`GafferNavigation`: folha de Ajustes e guia; `\.close`), `CaptureSettings`, `FeatureFlag`/`FeatureFlags`, guias (`Guide*`), `EmptyStateView`, `MonthPicker`, editor (`EditorStatus`, `EditorActions`, `editorLifecycle`), `errorAlert`, cores retrô, `GafferAnimationView` | Domain, DesignSystem, Resource, Lottie |
-| `FeatureGuides` | `GuideScreen` e páginas dos tutoriais | Domain, DesignSystem, FeatureCore |
-| `FeatureSettings` | Ajustes: Gravação, Luz, Camera Control, Aparência (tema, cor de destaque), Idioma, Guias, Sobre, Desenvolvedor (flags) | Domain, DesignSystem, Resource, FeatureCore |
-| `AppShell` | `GafferWindow` (cria `CaptureSettings` e, no iOS, o `CameraModel`), `MainScreen` (raiz por plataforma: câmera no iOS, `RecordsOnIPhoneView` no Mac e no visionOS), `LocatedMains`, `CameraDevice`, `SplashScreen`/`LaunchProgress`, `DeepLinks`, `GafferServices` | todas as features |
+| `GafferDomain` | Capture rules (`Capture/`), values (`YearMonth`), `Repositories` (empty until the first entity), `GafferError`, `AppLanguage`/`String(appLocalized:)`, `RemoteFlag` | nothing |
+| `GafferData` | `GafferDatabase` (SwiftData + CloudKit `iCloud.gaffer`, file `Gaffer.store` in the app's Application Support, never in the App Group), `GafferStore` (`@ModelActor`), versioned schema (empty until the first entity), `CloudKitFlagSource` | Domain |
+| `GafferDesignSystem` | Tokens, styles, modifiers, layouts and components with no business rule | nothing |
+| `GafferResource` | Icon preview and embedded Lottie animations (`GafferResourceAnimation`) | nothing |
+| `FeatureCore` | `SessionModel`, navigation (`GafferNavigation`: Settings sheet and guide; `\.close`), `CaptureSettings`, `FeatureFlag`/`FeatureFlags`, guides (`Guide*`), `EmptyStateView`, `MonthPicker`, editor (`EditorStatus`, `EditorActions`, `editorLifecycle`), `errorAlert`, retro colors, `GafferAnimationView` | Domain, DesignSystem, Resource, Lottie |
+| `FeatureGuides` | `GuideScreen` and the tutorial pages | Domain, DesignSystem, FeatureCore |
+| `FeatureSettings` | Settings: Recording, Light, Camera Control, Appearance (theme, accent color), Language, Guides, About, Developer (flags) | Domain, DesignSystem, Resource, FeatureCore |
+| `AppShell` | `GafferWindow` (creates `CaptureSettings` and, on iOS, the `CameraModel`), `MainScreen` (root per platform: camera on iOS, `RecordsOnIPhoneView` on Mac and visionOS), `LocatedMains`, `CameraDevice`, `SplashScreen`/`LaunchProgress`, `DeepLinks`, `GafferServices` | all the features |
 
-O exemplo `Item` do template saiu na GAF-001 ([ADR 0002](adr/0002-camera-is-the-root-on-iphone.md)); a câmera é a raiz no iPhone e telas novas entram como itens dos Ajustes ou folhas.
+The template's `Item` example left in GAF-001 ([ADR 0002](adr/0002-camera-is-the-root-on-iphone.md)); the camera is the root on iPhone and new screens come in as Settings items or sheets.
 
 ## Links
 
-| Link | Abre |
+| Link | Opens |
 | --- | --- |
-| `gaffer://` (qualquer outro caminho) | A raiz (fecha os Ajustes) |
-| `gaffer://settings` | Ajustes (folha no iPhone, janela de Ajustes no Mac, pilha no visionOS) |
+| `gaffer://` (any other path) | The root (closes Settings) |
+| `gaffer://settings` | Settings (sheet on iPhone, Settings window on Mac, stack on visionOS) |
 
-## Receita: nova feature
+## Recipe: new feature
 
-Siga `references/architecture.md › Receita: adicionar uma feature` da skill `byescaleira-sdd`: domínio, dados, target `Feature<Nome>` com model e telas, `Package.swift`, entrada pelos Ajustes ou por uma folha, flag se não estiver pronta, testes e `TestableReference` no scheme `GafferKitTests`, textos nos 10 idiomas. A mudança começa pela análise e pelo REASONS Canvas em `spdd/` (ok do usuário antes do código), e as decisões duradouras, como o target novo, viram ADR em `docs/adr/`.
+Follow `references/architecture.md › Receita: adicionar uma feature` from the `byescaleira-sdd` skill: domain, data, `Feature<Nome>` target with model and screens, `Package.swift`, entry through Settings or a sheet, a flag if it is not ready, tests and `TestableReference` in the `GafferKitTests` scheme, texts in the 10 languages. The change starts with the analysis and the REASONS Canvas in `spdd/` (the user's ok before code), and lasting decisions, like the new target, become an ADR in `docs/adr/`.

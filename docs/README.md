@@ -1,6 +1,6 @@
 # Documents
 
-The documents of Gaffer. They are written in Portuguese; the [README](../README.md) is the English entry point.
+The documents of Gaffer, in English. The research and evidence records stay in Portuguese, as they were written. The [README](../README.md) is the entry point.
 
 | Document | What it holds |
 | --- | --- |

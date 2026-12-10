@@ -1,44 +1,44 @@
-# Brief do Gaffer
+# Gaffer brief
 
-Uma página com o problema, o público, a promessa, o nome na loja e as alternativas. As decisões que vierem daqui ficam em [adr/](adr/README.md). Pesquisa em [research/2026-11-23-camera-references-and-technology.md](research/2026-11-23-camera-references-and-technology.md).
+One page with the problem, the audience, the promise, the store name and the alternatives. Decisions that come from here live in [adr/](adr/README.md). Research in [research/2026-11-23-camera-references-and-technology.md](research/2026-11-23-camera-references-and-technology.md).
 
-## Problema
+## Problem
 
-Quem quer que a viagem pareça um filme não sabe que ISO, obturador e balanço de branco escolher para cada luz. Quem filma com o iPhone em Log descobre na edição que a luz mudou, o balanço oscilou e a imagem piscou sob a lâmpada.
+People who want the trip to look like a movie do not know which ISO, shutter and white balance to pick for each light. People who film on the iPhone in Log find out in editing that the light changed, the balance drifted and the image flickered under the lamp.
 
-## Público
+## Audience
 
-Quem filma viagens, vlogs e a vida com um iPhone 17 Pro ou mais novo e quer imagem de cinema sem estudar câmera: criadores iniciantes e intermediários, casais que documentam a viagem, quem já tem um SSD e um microfone sem fio. Fica de fora quem quer controle manual total em toda cena (o Blackmagic Camera atende) e quem só grava em HDR comum.
+People who film trips, vlogs and life with an iPhone 17 Pro or newer and want cinema-looking images without studying cameras: beginner and intermediate creators, couples documenting their trip, people who already have an SSD and a wireless microphone. Out of scope are people who want full manual control in every scene (Blackmagic Camera serves them) and people who only record in regular HDR.
 
-## Posicionamento
+## Positioning
 
-O Gaffer é o chefe de luz do seu iPhone: ele lê a cena e escolhe a exposição, o balanço e o obturador por você.
+Gaffer is the gaffer of your iPhone: it reads the scene and picks the exposure, the balance and the shutter for you.
 
-- **Aponte e grave.** A cena é reconhecida no aparelho e o preset certo entra sozinho, com o nome do que foi escolhido na tela.
-- **Nunca no meio do take.** Ao gravar, tudo trava; o original fica em Apple Log 2 com ProRes, no SSD.
-- **Edite no Mac direto do SSD.** O iPhone serve o SSD ao Mac pela rede; o Resolve e o Claude Code trabalham nos arquivos sem que nada fique no disco do Mac.
-- **Uma gravação, todos os formatos.** Vídeo e foto RAW com o mesmo preset, entregues em 16:9, 4:5 e 9:16 seguindo o assunto, mais o guia para a segunda câmera (DJI Osmo Pocket 3).
+- **Point and record.** The scene is recognized on the device and the right preset goes in by itself, with the name of what was chosen on screen.
+- **Never in the middle of the take.** When recording, everything locks; the original stays in Apple Log 2 with ProRes, on the SSD.
+- **Edit on the Mac straight from the SSD.** The iPhone serves the SSD to the Mac over the network; Resolve and Claude Code work on the files with nothing left on the Mac's disk.
+- **One recording, all formats.** Video and RAW photo with the same preset, delivered in 16:9, 4:5 and 9:16 following the subject, plus the guide for the second camera (DJI Osmo Pocket 3).
 
-## Nome na loja
+## Store name
 
-| Idioma | Nome | Subtítulo |
+| Language | Name | Subtitle |
 | --- | --- | --- |
 | en | Gaffer: Cinema Camera | Point, shoot, it reads the light |
 | pt-BR | Gaffer: Câmera de Cinema | Aponte e grave, ele lê a luz |
 
-Os outros 8 idiomas saem na fase de loja, dentro do limite de 30 caracteres.
+The other 8 languages come in the store phase, within the 30-character limit.
 
-## Concorrentes
+## Competitors
 
-| Alternativa | O que faz bem | Onde o Gaffer ganha |
+| Alternative | What it does well | Where Gaffer wins |
 | --- | --- | --- |
-| Sem app (Câmera do iPhone) | Abre na hora, automático | Grava em Log com o look de cinema e trava a exposição no take |
-| Kino | Look aplicado na gravação, obturador de 180° automático | Escolhe exposição e balanço pela cena, não só o obturador |
-| Blackmagic Camera | Todos os controles, grátis | Uma tela simples; não exige saber ISO nem Kelvin |
-| Final Cut Camera | Automático com toque e dial de exposição | Sabe a cena, a rede elétrica e o SSD; entrega os formatos de rede |
-| Filmic Pro | Controles manuais conhecidos | Compra justa e transparente, sem assinatura surpresa |
+| No app (iPhone Camera) | Opens instantly, automatic | Records in Log with the cinema look and locks the exposure on the take |
+| Kino | Look applied while recording, automatic 180° shutter | Picks exposure and balance from the scene, not just the shutter |
+| Blackmagic Camera | All the controls, free | One simple screen; does not require knowing ISO or Kelvin |
+| Final Cut Camera | Automatic with touch and an exposure dial | Knows the scene, the power grid and the SSD; delivers the network formats |
+| Filmic Pro | Well-known manual controls | Fair and transparent purchase, no surprise subscription |
 
-## Negócio e plataformas
+## Business and platforms
 
-- **Modelo:** pago na App Store. Compra única ou assinatura fica para a fase de loja; a pesquisa aponta compra única (Kino, US$ 19,99) como o caminho de mais confiança.
-- **Plataformas da 1.0:** iPhone 17 Pro ou mais novo, inclusive o dobrável. No Mac, o Gaffer é o lado Mac da Ponte com o Mac: monta o SSD servido pelo iPhone para editar no DaVinci Resolve com o Claude Code sem ocupar o disco do Mac. O visionOS mostra só que o Gaffer grava no iPhone.
+- **Model:** paid on the App Store. One-time purchase or subscription is left for the store phase; the research points to a one-time purchase (Kino, US$ 19.99) as the most trusted path.
+- **1.0 platforms:** iPhone 17 Pro or newer, including the foldable. On Mac, Gaffer is the Mac side of the Bridge with the Mac: it mounts the SSD served by the iPhone to edit in DaVinci Resolve with Claude Code without taking up the Mac's disk. visionOS shows only that Gaffer records on the iPhone.

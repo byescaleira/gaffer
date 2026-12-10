@@ -1,12 +1,12 @@
-# Compras do Gaffer Pro: StoreKit local e sandbox
+# Gaffer Pro purchases: local StoreKit and sandbox
 
-Duas camadas de validação das compras. A primeira roda sem rede, com o arquivo `Gaffer.storekit`, no simulador e no Xcode Cloud. A segunda usa o servidor de sandbox da Apple, a conta de testador e o aparelho, e pega o que o arquivo local não mostra: produtos e preços do App Store Connect, folhas da Apple, renovação real e restauração entre aparelhos. O roteiro geral de uma versão está em [validation.md](validation.md).
+Two layers of purchase validation. The first runs without network, with the `Gaffer.storekit` file, in the simulator and in Xcode Cloud. The second uses Apple's sandbox server, the tester account and the device, and catches what the local file does not show: App Store Connect products and prices, Apple's sheets, real renewal and restore across devices. The general script for a version is in [validation.md](validation.md).
 
-## StoreKit local
+## Local StoreKit
 
-O scheme **Production** usa o `Gaffer/Gaffer/Gaffer.storekit` (moeda base BRL, vitrine `BRA`, grupo "Gaffer Pro" com `gaffer.pro.monthly` e `gaffer.pro.yearly`, 7 dias grátis como oferta introdutória). Rodando pelo Xcode no simulador, as compras são locais e o Transaction Manager do Xcode (Debug › StoreKit › Manage Transactions) permite aprovar, recusar, reembolsar e expirar.
+The **Production** scheme uses `Gaffer/Gaffer/Gaffer.storekit` (base currency BRL, storefront `BRA`, "Gaffer Pro" group with `gaffer.pro.monthly` and `gaffer.pro.yearly`, 7 days free as the introductory offer). Running from Xcode in the simulator, purchases are local and Xcode's Transaction Manager (Debug › StoreKit › Manage Transactions) lets you approve, decline, refund and expire.
 
-Os testes de compras ficam no alvo `GafferStoreTests`, hospedado no app, porque o `SKTestSession` não funciona nos testes do pacote (o processo `xctest` não é um app instalado e o StoreKit recusa a configuração). O scheme compartilhado `GafferStoreTests` roda o test plan `StoreKit`, que aponta para o `Gaffer.storekit` e roda em série.
+Purchase tests live in the `GafferStoreTests` target, hosted in the app, because `SKTestSession` does not work in the package tests (the `xctest` process is not an installed app and StoreKit refuses the configuration). The shared `GafferStoreTests` scheme runs the `StoreKit` test plan, which points to `Gaffer.storekit` and runs serially.
 
 ```sh
 scripts/store-test.sh
@@ -14,64 +14,64 @@ scripts/store-test.sh -only-testing:GafferStoreTests/<Suíte>/<teste>
 GAFFER_TEST_DESTINATION="platform=iOS Simulator,id=<udid>" scripts/store-test.sh
 ```
 
-- Padrão: iPhone 17 com iOS 27; outro destino com `GAFFER_TEST_DESTINATION` (simulador só pelo sim-monitor). Resultados em `~/Library/Developer/GafferBuild/StoreTests/<data>.xcresult` (ou `GAFFER_BUILD_ROOT`).
-- `GAFFER_STORE_ACTION=build-for-testing` só compila.
-- O template nasce com `StoreKitFixture` (abre um `SKTestSession` novo com `resetToDefaultState`, `disableDialogs` e `clearTransactions`) e `CatalogTests` (os dois planos no mesmo grupo, anual no nível acima e 7 dias grátis). Quando o `FeatureStore` entrar, cada teste usa o cliente de StoreKit e o model da loja reais, com banco em memória.
-- Cubra pelo menos: catálogo carregado com preço, período e teste grátis; teste grátis uma vez por grupo; renovação forçada (`forceRenewalOfSubscription`); desligar a renovação; reembolso; Ask to Buy pendente, aprovado e recusado; falha na compra; nova tentativa de cobrança e carência; restaurar num segundo model; troca de plano com `PurchaseOption.purchaseDate(_:)`, nunca com tempo acelerado.
-- O StoreKit local não toca no sandbox nem no App Store Connect: divergência entre o `.storekit` e os produtos reais só aparece no sandbox. Mudou preço ou nome? Edite os dois no mesmo passo.
+- Default: iPhone 17 with iOS 27; another destination with `GAFFER_TEST_DESTINATION` (simulator only through sim-monitor). Results in `~/Library/Developer/GafferBuild/StoreTests/<data>.xcresult` (or `GAFFER_BUILD_ROOT`).
+- `GAFFER_STORE_ACTION=build-for-testing` only compiles.
+- The template is born with `StoreKitFixture` (opens a new `SKTestSession` with `resetToDefaultState`, `disableDialogs` and `clearTransactions`) and `CatalogTests` (the two plans in the same group, annual at the level above and 7 days free). When `FeatureStore` comes in, each test uses the real StoreKit client and store model, with an in-memory database.
+- Cover at least: catalog loaded with price, period and free trial; free trial once per group; forced renewal (`forceRenewalOfSubscription`); turning off renewal; refund; Ask to Buy pending, approved and declined; purchase failure; billing retry and grace period; restore in a second model; plan switch with `PurchaseOption.purchaseDate(_:)`, never with accelerated time.
+- Local StoreKit does not touch the sandbox or App Store Connect: a divergence between the `.storekit` and the real products only shows up in the sandbox. Changed a price or name? Edit both in the same step.
 
 ## Sandbox
 
-O scheme **Sandbox** é igual ao Production, sem o `.storekit`: as compras vão para o servidor de sandbox da Apple. Builds do TestFlight também usam sempre o sandbox. Passe o roteiro a cada build candidata que mexa na loja, no catálogo ou nos produtos do App Store Connect.
+The **Sandbox** scheme is the same as Production, without the `.storekit`: purchases go to Apple's sandbox server. TestFlight builds also always use the sandbox. Run the script on every candidate build that touches the store, the catalog or the App Store Connect products.
 
-### Antes de começar
+### Before you start
 
-1. Produtos criados no App Store Connect com os mesmos IDs do `Gaffer.storekit` (grupo "Gaffer Pro", `gaffer.pro.monthly`, `gaffer.pro.yearly`, 7 dias grátis), mesmo em "Prepare for Submission".
-2. Conta de testador criada em App Store Connect › Users and Access › Sandbox, território Brasil, com um e-mail que não seja Apple ID real. A API não cria testadores; `scripts/sandbox-tester.py` gerencia os que já existem (abaixo).
-3. No iPhone: Ajustes › Desenvolvedor › Conta Apple de Sandbox › entrar com o testador. A conta de produção continua logada para o resto.
-4. Instalar pelo Xcode com o scheme **Sandbox** (aparelho assinado) ou pelo TestFlight.
-5. Para começar do zero: `scripts/sandbox-tester.py clear <email>`, apagar o app e reinstalar.
+1. Products created in App Store Connect with the same IDs as `Gaffer.storekit` ("Gaffer Pro" group, `gaffer.pro.monthly`, `gaffer.pro.yearly`, 7 days free), even in "Prepare for Submission".
+2. Tester account created in App Store Connect › Users and Access › Sandbox, territory Brazil, with an e-mail that is not a real Apple ID. The API does not create testers; `scripts/sandbox-tester.py` manages the ones that already exist (below).
+3. On the iPhone: Settings › Developer › Sandbox Apple Account › sign in with the tester. The production account stays signed in for everything else.
+4. Install through Xcode with the **Sandbox** scheme (signed device) or through TestFlight.
+5. To start from zero: `scripts/sandbox-tester.py clear <email>`, delete the app and reinstall.
 
-### Durações no sandbox
+### Durations in the sandbox
 
-O tempo é acelerado. Com a taxa padrão:
+Time is accelerated. With the default rate:
 
-| Duração real | No sandbox |
+| Real duration | In the sandbox |
 | --- | --- |
-| 3 dias | 2 minutos |
-| 1 semana (teste grátis) | 3 minutos |
-| 1 mês | 5 minutos |
-| 2 meses | 10 minutos |
-| 3 meses | 15 minutos |
-| 6 meses | 30 minutos |
-| 1 ano | 1 hora |
+| 3 days | 2 minutes |
+| 1 week (free trial) | 3 minutes |
+| 1 month | 5 minutes |
+| 2 months | 10 minutes |
+| 3 months | 15 minutes |
+| 6 months | 30 minutes |
+| 1 year | 1 hour |
 
-- A taxa pode ser trocada por testador (o mês passa a durar o tempo escolhido e o ano, proporcionalmente mais): 1 hora, 30, 15, 5 ou 3 minutos, em Ajustes › Desenvolvedor › Conta Apple de Sandbox › Gerenciar ou com `scripts/sandbox-tester.py renewal`.
-- Uma assinatura renova no máximo 12 vezes no sandbox e depois para sozinha.
-- Sem a conta de sandbox, o TestFlight renova uma vez por dia, até 6 vezes, e não simula falha de cobrança.
+- The rate can be changed per tester (the month lasts the chosen time and the year proportionally more): 1 hour, 30, 15, 5 or 3 minutes, in Settings › Developer › Sandbox Apple Account › Manage or with `scripts/sandbox-tester.py renewal`.
+- A subscription renews at most 12 times in the sandbox and then stops on its own.
+- Without the sandbox account, TestFlight renews once a day, up to 6 times, and does not simulate billing failure.
 
-### Roteiro
+### Script
 
-Anote em cada cenário o estado no paywall e no cartão do Gaffer Pro em Ajustes.
+Note in each scenario the state in the paywall and in the Gaffer Pro card in Settings.
 
-| # | Cenário | Como | Esperado |
+| # | Scenario | How | Expected |
 | --- | --- | --- | --- |
-| 1 | Assinar com teste grátis | Paywall › Anual › Assinar | Folha da Apple mostra 1 semana grátis; Ajustes mostra "Free Trial" com a data de término |
-| 2 | Teste grátis só uma vez | Com o histórico do cenário 1, abrir o paywall | Os dois planos sem o selo de teste grátis (mesmo grupo) |
-| 3 | Renovar | Taxa 5 min; esperar o fim do teste e duas renovações | "Active" com a nova data a cada renovação, sem ação da pessoa |
-| 4 | Desligar a renovação | Ajustes › Gaffer Pro › Gerenciar › Cancelar | Pro continua até a data; depois "Expired" e o paywall volta |
-| 5 | Upgrade Mensal → Anual | Assinar o Mensal, esperar virar pago, assinar o Anual | Troca imediata, sem cobrança dupla, acesso sem interrupção |
-| 6 | Downgrade Anual → Mensal | Assinar o Anual, depois o Mensal | Anual segue até o fim do período; o Mensal começa na renovação |
-| 7 | Falha de cobrança | Gerenciar › desligar "Permitir compras e renovações" e esperar a renovação | Sem carência, o Pro cai; com carência ligada só para o sandbox no App Store Connect, continua durante a carência. Religar: volta |
-| 8 | Compra interrompida | `scripts/sandbox-tester.py interrupt <email> on`; assinar | Folha pede ação extra; depois de concluir, a compra chega por `Transaction.updates` e libera sem tocar de novo. Voltar com `off` |
-| 9 | Restaurar | Segundo aparelho com o mesmo testador, app recém-instalado, Ajustes › Restaurar compras | Pro e não consumíveis voltam; consumíveis não |
-| 10 | Ask to Buy | Testador filho num grupo familiar de sandbox | Compra fica pendente e libera quando aprovada |
+| 1 | Subscribe with free trial | Paywall › Annual › Subscribe | Apple's sheet shows 1 week free; Settings shows "Free Trial" with the end date |
+| 2 | Free trial only once | With the history from scenario 1, open the paywall | Both plans without the free trial badge (same group) |
+| 3 | Renew | Rate 5 min; wait for the end of the trial and two renewals | "Active" with the new date at each renewal, with no action from the person |
+| 4 | Turn off renewal | Settings › Gaffer Pro › Manage › Cancel | Pro continues until the date; then "Expired" and the paywall returns |
+| 5 | Upgrade Monthly → Annual | Subscribe to Monthly, wait for it to become paid, subscribe to Annual | Immediate switch, no double charge, access without interruption |
+| 6 | Downgrade Annual → Monthly | Subscribe to Annual, then Monthly | Annual continues to the end of the period; Monthly starts at renewal |
+| 7 | Billing failure | Manage › turn off "Allow purchases and renewals" and wait for the renewal | With no grace period, Pro drops; with grace turned on only for the sandbox in App Store Connect, it continues during the grace period. Turn back on: it returns |
+| 8 | Interrupted purchase | `scripts/sandbox-tester.py interrupt <email> on`; subscribe | Sheet asks for an extra action; after completing, the purchase arrives through `Transaction.updates` and unlocks without tapping again. Go back with `off` |
+| 9 | Restore | Second device with the same tester, freshly installed app, Settings › Restore Purchases | Pro and non-consumables return; consumables do not |
+| 10 | Ask to Buy | Child tester in a sandbox family group | Purchase stays pending and unlocks when approved |
 
-Ao terminar: `renewal <email> 1h`, `interrupt <email> off` e `clear <email>`, para deixar a conta limpa para a próxima rodada.
+When done: `renewal <email> 1h`, `interrupt <email> off` and `clear <email>`, to leave the account clean for the next round.
 
 ## `scripts/sandbox-tester.py`
 
-Gerencia os testadores de sandbox pela API do App Store Connect, com uma chave de API (função Admin ou App Manager). A chave nunca vai para o repositório: só variáveis de ambiente. O token JWT (ES256, 15 minutos) é assinado com o `openssl` do sistema; não há dependências.
+Manages the sandbox testers through the App Store Connect API, with an API key (Admin or App Manager role). The key never goes into the repository: only environment variables. The JWT token (ES256, 15 minutes) is signed with the system's `openssl`; there are no dependencies.
 
 ```sh
 export ASC_KEY_ID=XXXXXXXXXX
@@ -85,11 +85,11 @@ scripts/sandbox-tester.py interrupt tester@example.com on
 scripts/sandbox-tester.py --dry-run clear tester@example.com
 ```
 
-O testador pode ser o ID ou o e-mail da conta; `clear` aceita vários. `--dry-run` só imprime as requisições, sem chave e sem rede.
+The tester can be the account's ID or e-mail; `clear` accepts several. `--dry-run` only prints the requests, without key and without network.
 
-| Comando | Requisição |
+| Command | Request |
 | --- | --- |
-| `list` | `GET /v2/sandboxTesters` (até 200 por página, segue `links.next`); imprime id, e-mail, território, taxa e compras interrompidas |
-| `clear <testador>...` | `POST /v2/sandboxTestersClearPurchaseHistoryRequest` com `relationships.sandboxTesters` |
-| `renewal <testador> <taxa>` | `PATCH /v2/sandboxTesters/{id}` com `subscriptionRenewalRate`: `1h`, `30m`, `15m`, `5m`, `3m` (ou o valor `MONTHLY_RENEWAL_EVERY_...` da API) |
-| `interrupt <testador> on\|off` | `PATCH /v2/sandboxTesters/{id}` com `interruptPurchases` |
+| `list` | `GET /v2/sandboxTesters` (up to 200 per page, follows `links.next`); prints id, e-mail, territory, rate and interrupted purchases |
+| `clear <testador>...` | `POST /v2/sandboxTestersClearPurchaseHistoryRequest` with `relationships.sandboxTesters` |
+| `renewal <testador> <taxa>` | `PATCH /v2/sandboxTesters/{id}` with `subscriptionRenewalRate`: `1h`, `30m`, `15m`, `5m`, `3m` (or the API's `MONTHLY_RENEWAL_EVERY_...` value) |
+| `interrupt <testador> on\|off` | `PATCH /v2/sandboxTesters/{id}` with `interruptPurchases` |
